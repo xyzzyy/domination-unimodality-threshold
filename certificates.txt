@@ -1,0 +1,45 @@
+Direct subset enumeration agrees with the transfer, blow-up, prism, and thinning formulas.
+split d=3 n=196800 m,p,q,b=80,22,53,2
+  strict valley at (99280, 99547, 99813)
+  scaled outer coefficients >= 4061291e-9
+  scaled middle coefficient <= 4038240e-9
+bipartite d=3 n=196804 m,p,q,b=80,22,53,2
+  strict valley at (99282, 99549, 99816)
+  scaled outer coefficients >= 4060707e-9
+  scaled middle coefficient <= 4037829e-9
+Independent degree-3 split check using exact integers
+  index 99280: bound has 195031 bits, SHA-256 of lowercase hex 0cac626b17d74f6c019d67325277e5a48f2e8a6d23c06167d96827fb85602906
+  index 99547: bound has 195031 bits, SHA-256 of lowercase hex 96291f6bec1654e6e37c256b01be7692873eafa816037c3c226a7dcb8bf227b3
+  index 99813: bound has 195032 bits, SHA-256 of lowercase hex de93897a521113accdd28425749cc6a13f5c58bfa773a1612543a29dc82d0ee4
+split d=5 n=301895 m,p,q,b=55,15,161,4
+  strict valley at (151360, 151744, 152128)
+  scaled outer coefficients >= 2609170e-9
+  scaled middle coefficient <= 2608133e-9
+bipartite d=5 n=301901 m,p,q,b=55,15,161,4
+  strict valley at (151363, 151747, 152131)
+  scaled outer coefficients >= 2609094e-9
+  scaled middle coefficient <= 2607978e-9
+split d=10 n=59071430 m,p,q,b=170,20,7091,9
+  strict valley at (29537415, 29541873, 29546331)
+  scaled outer coefficients >= 269082e-9
+  scaled middle coefficient <= 268677e-9
+bipartite d=10 n=59071441 m,p,q,b=170,20,7091,9
+  strict valley at (29537421, 29541878, 29546336)
+  scaled outer coefficients >= 269087e-9
+  scaled middle coefficient <= 268678e-9
+split d=12 n=768434821 m,p,q,b=413,23,32642,11
+  strict valley at (384222160, 384237896, 384253632)
+  scaled outer coefficients >= 77130e-9
+  scaled middle coefficient <= 77119e-9
+bipartite d=12 n=768434834 m,p,q,b=413,23,32642,11
+  strict valley at (384222167, 384237903, 384253639)
+  scaled outer coefficients >= 77130e-9
+  scaled middle coefficient <= 77119e-9
+split d=5 n=4664621 m,p,q,b=377,23,247,4
+  windows [(2334627, 2338665), (2338667, 2342705), (2342707, 2346745)]
+  relative outer mass >= 0.379403
+  relative middle mass <= 0.377044
+split d=10 n=1008246932 m,p,q,b=1793,26,9218,9
+  windows [(504116217, 504177333), (504177337, 504238453), (504238457, 504299573)]
+  relative outer mass >= 0.380274
+  relative middle mass <= 0.380140
