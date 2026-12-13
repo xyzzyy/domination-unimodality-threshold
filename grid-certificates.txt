@@ -1,0 +1,85 @@
+Exact small counts agree with the transfer formulas, FFT evaluation, and Arb enclosures.
+total split d=3 n=196800 strict valley at (99280, 99547, 99813)
+  scaled outer coefficients >= 1919343438e-12
+  scaled middle coefficient <= 1900139273e-12
+total bipartite d=3 n=196804 strict valley at (99282, 99549, 99816)
+  scaled outer coefficients >= 1919067320e-12
+  scaled middle coefficient <= 1899945197e-12
+ordinary split d=3 n=196800 strict valley at (99300, 99493, 99790)
+  scaled outer coefficients >= 1942162883e-12
+  scaled middle coefficient <= 1880935472e-12
+ordinary bipartite d=3 n=196804 strict valley at (99302, 99495, 99792)
+  scaled outer coefficients >= 2080770898e-12
+  scaled middle coefficient <= 2015295936e-12
+total split d=5 n=301895 strict valley at (151360, 151744, 152128)
+  scaled outer coefficients >= 1553426508e-12
+  scaled middle coefficient <= 1437221635e-12
+total bipartite d=5 n=301901 strict valley at (151363, 151747, 152131)
+  scaled outer coefficients >= 1553367820e-12
+  scaled middle coefficient <= 1437129195e-12
+ordinary split d=5 n=301895 strict valley at (151360, 151744, 152128)
+  scaled outer coefficients >= 1653112709e-12
+  scaled middle coefficient <= 1645091949e-12
+ordinary bipartite d=5 n=301901 strict valley at (151363, 151747, 152131)
+  scaled outer coefficients >= 1678160228e-12
+  scaled middle coefficient <= 1671555853e-12
+total split d=10 n=59071430 strict valley at (29537415, 29541873, 29546331)
+  scaled outer coefficients >= 108854904e-12
+  scaled middle coefficient <= 106353198e-12
+total bipartite d=10 n=59071441 strict valley at (29537421, 29541878, 29546336)
+  scaled outer coefficients >= 108857191e-12
+  scaled middle coefficient <= 106353464e-12
+ordinary split d=10 n=59071430 strict valley at (29537415, 29541873, 29546331)
+  scaled outer coefficients >= 111572060e-12
+  scaled middle coefficient <= 108168338e-12
+ordinary bipartite d=10 n=59071441 strict valley at (29537421, 29541879, 29546337)
+  scaled outer coefficients >= 111614525e-12
+  scaled middle coefficient <= 108221112e-12
+total split d=12 n=768434821 strict valley at (384222160, 384237896, 384253632)
+  scaled outer coefficients >= 31293191e-12
+  scaled middle coefficient <= 30798045e-12
+total bipartite d=12 n=768434834 strict valley at (384222167, 384237903, 384253639)
+  scaled outer coefficients >= 31293379e-12
+  scaled middle coefficient <= 30798050e-12
+ordinary split d=12 n=768434821 strict valley at (384222160, 384237896, 384253632)
+  scaled outer coefficients >= 31375346e-12
+  scaled middle coefficient <= 31032601e-12
+ordinary bipartite d=12 n=768434834 strict valley at (384222167, 384237903, 384253639)
+  scaled outer coefficients >= 31378843e-12
+  scaled middle coefficient <= 31036402e-12
+total split d=3 n=167280 strict valley at (84508, 84518, 84792)
+  scaled outer coefficients >= 2232293797e-12
+  scaled middle coefficient <= 2232270045e-12
+total bipartite d=3 n=167284 strict valley at (84510, 84520, 84794)
+  scaled outer coefficients >= 2232293285e-12
+  scaled middle coefficient <= 2232270564e-12
+total split d=5 n=214071 strict valley at (107445, 107474, 107834)
+  scaled outer coefficients >= 1967358909e-12
+  scaled middle coefficient <= 1966964945e-12
+total bipartite d=5 n=214077 strict valley at (107448, 107477, 107838)
+  scaled outer coefficients >= 1967356971e-12
+  scaled middle coefficient <= 1966966796e-12
+total split d=10 n=43368408 strict valley at (21686967, 21690112, 21690440)
+  scaled outer coefficients >= 139146253e-12
+  scaled middle coefficient <= 139138364e-12
+total bipartite d=10 n=43368419 strict valley at (21686973, 21690118, 21690446)
+  scaled outer coefficients >= 139146252e-12
+  scaled middle coefficient <= 139138364e-12
+total split d=12 n=568160720 strict valley at (284094063, 284094741, 284104808)
+  scaled outer coefficients >= 45769669e-12
+  scaled middle coefficient <= 45769280e-12
+total bipartite d=12 n=568160733 strict valley at (284094069, 284094748, 284104814)
+  scaled outer coefficients >= 45769669e-12
+  scaled middle coefficient <= 45769280e-12
+ordinary split d=3 n=169740 strict valley at (85733, 85776, 86042)
+  scaled outer coefficients >= 2206371824e-12
+  scaled middle coefficient <= 2204645780e-12
+ordinary split d=5 n=230538 strict valley at (115707, 115729, 116137)
+  scaled outer coefficients >= 1965060532e-12
+  scaled middle coefficient <= 1964903149e-12
+ordinary split d=10 n=39634704 strict valley at (19820928, 19822078, 19822550)
+  scaled outer coefficients >= 159401228e-12
+  scaled middle coefficient <= 159388138e-12
+ordinary split d=12 n=592362375 strict valley at (296190643, 296201980, 296202343)
+  scaled outer coefficients >= 38117476e-12
+  scaled middle coefficient <= 38117422e-12
