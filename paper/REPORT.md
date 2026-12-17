@@ -4,7 +4,9 @@ Andrew MacKenzie
 
 **Abstract.** For both domination and total domination, the least minimum degree that forces unimodality on all graphs of order $n$ is $\tfrac12\log_2 n+\log_2\log_2 n+O(1)$. The upper bound applies to the polynomial that counts sets meeting each of at most $n$ prescribed subsets of an $n$-element ground set. For each sufficiently large order, connected split and connected bipartite graphs give matching lower bounds up to an additive constant. At every sufficiently large even order, a connected bipartite prism at this degree scale has two strict valleys in its total domination polynomial. Exact coefficient bounds also certify finite counterexamples.
 
-Let $U_o(n)$ and $U_t(n)$ be the least integers $d$ such that every graph of order $n$ and minimum degree at least $d$ has a unimodal ordinary or total domination polynomial, respectively. We prove that both thresholds equal
+Let $U_o(n)$ and $U_t(n)$ be the least nonnegative integers $d$ such that every graph of order $n$ and minimum degree at least $d$ has a unimodal ordinary or total domination polynomial, respectively.
+
+**Theorem 1 (Degree thresholds).** As $n$ tends to infinity, both thresholds equal
 $$
  \tfrac12\log_2 n+\log_2\log_2 n+O(1).
 $$
@@ -14,7 +16,7 @@ An ordinary dominating set meets every closed neighborhood. A total dominating s
 
 ## Related work
 
-The domination polynomial was introduced by Alikhani and Peng (2014), who conjectured that its coefficient sequence is unimodal. Alikhani and Jafari stated the corresponding unimodality conjecture for total domination polynomials (2016, Conjecture 2.9) and studied their roots (2016; 2019). Alikhani and Jahari (2017) and later authors established unimodality for several graph families, including spiders, lollipops, and monotonic portions of the coefficient sequence (Burcroff and O'Brien 2023), large graphs with a universal vertex (Zhang 2021), powers of paths and cycles (Galvin and Zhang 2024), and nearly well-dominated trees (Beaton and Schoonhoven 2024). Du, Heilman and Panova (2026) found trees and graphs whose dominating set sequences fail log-concavity, using AI tools; those failures are not valleys and do not refute unimodality.
+The domination polynomial was introduced by Alikhani and Peng (2014), who conjectured that its coefficient sequence is unimodal. Alikhani and Jafari stated the corresponding unimodality conjecture for total domination polynomials (2016, Conjecture 2.9) and studied their roots (2016; 2019). Alikhani and Jahari (2017) proved unimodality for several graph families. Burcroff and O’Brien (2023) proved it for spiders with at most 400 legs and for lollipop graphs. Other cases include large graphs with a universal vertex (Zhang 2021), powers of paths and cycles (Galvin and Zhang 2024), and nearly well-dominated trees (Beaton and Schoonhoven 2024). Du, Heilman and Panova (2026) constructed trees whose domination sequences fail log-concavity. Such a failure alone does not imply a strict valley.
 
 On the minimum-degree side, Beaton and Brown (2022, Theorem 3.2) proved that $\delta(G)\ge 2\log_2 n$ forces unimodality of the ordinary domination polynomial with a mode at $\lceil n/2\rceil$. Omar (2026, Proposition 13) strengthened their coefficient-ratio method for $n\ge 4$ to $\delta(G)\ge\log_2(n(n+2))-2$, with the same central mode. For total domination, Alikhani and Jafari (2025, Theorem 3.11) proved that $\delta(G)\ge 2\log_2 n+1$ forces unimodality with a mode at $\lceil n/2\rceil$.
 
@@ -22,11 +24,13 @@ Counterexamples now exist for both polynomials. Ordinary domination counterexamp
 
 The prism identity $D_t(K_2\square H,x)=D(H,x)^2$ for bipartite $H$ is due to Latheeshkumar (2017, Theorem 5.2.1). Section 8 of MacKenzie (2026) combines that identity with other results to produce many valleys.
 
-The present paper proves the sharp plain-unimodality threshold $\tfrac12\log_2 n+\log_2\log_2 n+O(1)$ for both ordinary and total domination. The leading coefficient is half the central-mode coefficient. Connected split and connected bipartite graphs attain the threshold at every sufficiently large order. At the same degree scale, a connected bipartite prism has two strict valleys in its total domination polynomial at every sufficiently large even order. Our block constraints adapt the two-family mechanism of Bhattacharyya and Kahn (2013, Section 2 and Lemma 2; see also the remark in Section 3). The new ingredients here are the unequal bundle widths, the balancing argument on a block graph whose sides can be interchanged, and the bound on the second moment of essential elements. The general proofs and exact finite certificates are formalized in Lean.
+The present paper proves the sharp plain-unimodality threshold $\tfrac12\log_2 n+\log_2\log_2 n+O(1)$ for both ordinary and total domination. The leading coefficient is half the central-mode coefficient. The counterexamples in Theorem 2 match both thresholds up to an additive constant at every sufficiently large order. Theorem 8 gives two strict valleys at the same degree scale for every sufficiently large even order. Our block constraints adapt the two-family mechanism of Bhattacharyya and Kahn (2013, Section 2 and Lemma 2; see also the remark in Section 3). The new ingredients here are the unequal bundle widths, the balancing argument on a block graph whose sides can be interchanged, and the bound on the second moment of essential elements. The general proofs and exact finite certificates are formalized in Lean.
 
 ## Lower bound for every sufficiently large order
 
-Use a bipartite block graph $J$ with $m$ indices on each side. An edge in $J$ will impose a constraint between the two blocks. Fix $\epsilon=1/256$ and $D=262144$. For each positive $m$, there is a $J$ with the following properties.
+**Theorem 2 (Connected counterexamples).** For each of the two polynomials and every sufficiently large $n$, there are a connected split graph and a connected bipartite graph of order $n$ whose polynomial is nonunimodal. Each graph has minimum degree at least $\tfrac12\log_2 n+\log_2\log_2 n-C$ for an absolute constant $C$.
+
+We first prove the total domination case. Use a bipartite block graph $J$ with $m$ indices on each side. An edge in $J$ will impose a constraint between the two blocks. Fix $\epsilon=1/256$ and $D=262144$. For each positive $m$, there is a $J$ with the following properties.
 
 - Its adjacency matrix is symmetric, so interchange of the two sides is an automorphism.
 - It contains the diagonal matching and has at most $(2D+1)m$ edges.
@@ -82,7 +86,7 @@ $$
 
 Pad the graph with free vertices to reach order $n$. Here $m\to\infty$. Also $\Delta^2/n$ is at least a fixed positive constant times $nd^2/4^d$, which is at least a fixed positive constant times $4^{C_1}$ for large $n$. Choose the fixed constant $C_1$ sufficiently large. Use three integer windows of equal width with radius $\lfloor\Delta/8\rfloor$. Center them at the nearest integers to $\mu_R$, $(\mu_R+\mu_L)/2$, and $\mu_L$. The windows are disjoint. Chebyshev's inequality gives a bound of $1/16$ on the probability of missing the corresponding outer window, for every conditional status in either family. The same bound applies to the probability of reaching the middle window from either family. Each outer window thus contains more total dominating sets than the middle window, for all sufficiently large $n$. Since the windows have equal size, the maximum coefficient in each outer window exceeds the minimum coefficient in the middle window. This gives the strict valley.
 
-For a family without padding, take $m=K(\lfloor 2^d/d^2\rfloor+1)$ with $K=3\times 10^{11}$. For every $d\ge42$, the two realizations have orders $n$ satisfying
+**Theorem 3 (Unpadded witnesses).** For total domination, take $m=K(\lfloor 2^d/d^2\rfloor+1)$ with $K=3\times 10^{11}$. For every $d\ge42$, both unpadded graphs have minimum degree $d$, a nonunimodal total domination polynomial, and order $n$ satisfying
 $$
  K4^d\le nd^2\le 2K^2 4^d.
 $$
@@ -90,7 +94,7 @@ Indeed, the diagonal matching gives at least $m2^d$ clause vertices. The block c
 
 ## Lower bound for ordinary domination
 
-Use the same block graph $J$, bundle widths $a,b$, and constant $P$ as above. Replace each clause by $t$ independent copies with the same neighbors, where $t$ is a fixed positive integer specified below. The two graph realizations still have minimum degree $d$ and are connected. In the bipartite graph keep all $d$ anchors and at least one dummy. Use extra clique vertices or dummies to reach the target order.
+We now prove the ordinary domination case of Theorem 2. Use the same block graph $J$, bundle widths $a,b$, and constant $P$ as above. Replace each clause by $t$ independent copies with the same neighbors, where $t$ is a fixed positive integer specified below. The two graph realizations still have minimum degree $d$ and are connected. In the bipartite graph keep all $d$ anchors and at least one dummy. Use extra clique vertices or dummies to reach the target order.
 
 Given a selection of the original variable vertices, every clause copy with no selected neighbor is forced. Every other copy is free. First count selections subject to this rule alone. Include free choices of the padding or dummies, and in the bipartite graph include a nonempty anchor choice. Call this the reference count. The graph conditions that differ from this count are treated below.
 
@@ -216,13 +220,17 @@ of all dominating sets. The disjoint middle window contains less than $1/10$. Th
 
 ## Upper bound for unimodality
 
-The argument applies to sets that meet each member of any list of at most $n$ subsets of an $n$-element ground set. Use open neighborhoods for total domination and closed neighborhoods for ordinary domination. Suppose all members of the list have size at least
+**Theorem 4 (Hitting sets).** Let $n\ge 2^{65536}$ and consider at most $n$ subsets of an $n$-element set. Suppose each subset has size at least
 
 $$
  \ell=\left\lceil\tfrac12\log_2 n+\log_2\log_2 n+12\right\rceil.
 $$
 
-Call a set *valid* if it meets the list. For a valid set $S$, let $B(S)$ count the selected elements whose individual deletion makes $S$ invalid. Let $C(S)$ count unordered pairs of individually deletable elements whose simultaneous deletion makes $S$ invalid. Each element counted in $B$ has a witness with exactly one selected element. Each pair counted in $C$ has a witness with exactly two selected elements. A witness cannot certify two different elements or pairs of the same type.
+Let $a_k$ count the $k$-element sets that meet every member of this family. Then the sequence of counts is unimodal.
+
+Open and closed neighborhoods give the two upper bounds in Theorem 1. Theorem 2 supplies the lower bounds. The argument below works for all sufficiently large $n$. The Lean proof gives the explicit cutoff above.
+
+Call a set *valid* if it meets every member of the family. For a valid set $S$, let $B(S)$ count the selected elements whose individual deletion makes $S$ invalid. Let $C(S)$ count unordered pairs of individually deletable elements whose simultaneous deletion makes $S$ invalid. Each element counted in $B$ has a witness with exactly one selected element. Each pair counted in $C$ has a witness with exactly two selected elements. A witness cannot certify two different elements or pairs of the same type.
 
 ### Bound essential elements under product sampling
 
@@ -290,6 +298,8 @@ Below $\lceil n/2\rceil$, upward closure gives $a_{k+1}\ge a_k$. From $k\ge\lcei
 
 ## Exact finite witnesses
 
+**Theorem 5 (Finite counterexamples).** For each minimum degree in $\{3,5,10,12\}$ and each of the two polynomials, there are connected split and connected bipartite graphs of that minimum degree with a strict valley.
+
 A simpler cyclic block graph gives smaller finite certificates. Use $m$ blocks on each side, $p$ singleton bundles in every left block, and $q$ bundles of width $b$ in every right block. Join right block $i$ to left blocks $i$ and $i+1$ modulo $m$. Use the split and bipartite realizations above, with $d=b+1$ and no extra padding. There are $C=2mpq$ clauses. The split order is $C+m(p+bq)$, and the bipartite order is larger by $b+2$. The first table gives indices for total domination.
 
 | Graph | Minimum degree | Order | $(m,p,q,b)$ | Strict valley indices |
@@ -319,7 +329,7 @@ $$
  \begin{pmatrix}v-e&v-e\\e&1\end{pmatrix}.
 $$
 
-Divide this by $\max(1,v)$. Its $m$-th power has trace equal to the total mass divided by the larger pure mass. The two relative pure masses are $(1/\max(1,v))^m$ and $(v/\max(1,v))^m$. The relative intersection mass is $(e/\max(1,v))^m$. In [local_bounds.py](local_bounds.py), matrix powers and scalar powers are enclosed with directed rounding on a dyadic grid with denominator $2^{96}$. Subtract the lower bounds on the two pure masses and add the upper bound on their intersection to get a residual upper bound.
+Divide this by $\max(1,v)$. Its $m$-th power has trace equal to the total mass divided by the larger pure mass. The two relative pure masses are $(1/\max(1,v))^m$ and $(v/\max(1,v))^m$. The relative intersection mass is $(e/\max(1,v))^m$. In [local_bounds.py](../verification/local_bounds.py), matrix powers and scalar powers are enclosed with directed rounding on a dyadic grid with denominator $2^{96}$. Subtract the lower bounds on the two pure masses and add the upper bound on their intersection to get a residual upper bound.
 
 Conditional on either pure family, the size is a sum of independent terms and fixed contributions. An unconstrained vertex contributes a fair Bernoulli variable. A nonempty bundle of width $s$ has mean $s/(2(1-r_s))$ and variance
 
@@ -329,7 +339,7 @@ $$
 
 A nonempty anchor selection obeys the same formula. Every intersection or residual configuration has at least $C$ fair choices (or $C+1$ in the bipartite version). Thus its largest relative point probability is bounded by the maximum probability of the corresponding fair binomial distribution.
 
-Here is the rational point-probability bound used in [local_bounds.py](local_bounds.py), in the grouped form stated in Lean. Let the weights $p_j$ be nonnegative. Let each set of weights sum to $1$. Let $Y_j$ be independent integer variables. Let $\mu_j$ be the mean of $Y_j$. Center each variable at its mean. Let $F_0$ be a set of at least nine fair indices. For a fair index, every centered value has absolute value $1/2$. Group the other indices by $\gamma(j)$. For a group $g$, let $V_g$ be the sum of the variances of the nonfair indices in the group. Let every centered value in group $g$ lie in an interval of length $w_g$. Let $v$ be the total variance. Each fair index contributes $1/4$ to $v$. So $v\ge 9/4$.
+Here is the rational point-probability bound used in [local_bounds.py](../verification/local_bounds.py), in the grouped form stated in Lean. Let the weights $p_j$ be nonnegative. Let each set of weights sum to $1$. Let $Y_j$ be independent integer variables. Let $\mu_j$ be the mean of $Y_j$. Center each variable at its mean. Let $F_0$ be a set of at least nine fair indices. For a fair index, every centered value has absolute value $1/2$. Group the other indices by $\gamma(j)$. For a group $g$, let $V_g$ be the sum of the variances of the nonfair indices in the group. Let every centered value in group $g$ lie in an interval of length $w_g$. Let $v$ be the total variance. Each fair index contributes $1/4$ to $v$. So $v\ge 9/4$.
 
 Set $c_0=(F_0-1)/8$, where $F_0$ also denotes the number of fair indices. Then $c_0\ge1$. Let $R=\sum_j\mathbb E|Y_j-\mu_j|^3/6$ and $T=\sum_jv_j^2/8$, where $v_j$ is the variance of $Y_j$. The grouped bounds are
 
@@ -350,7 +360,7 @@ $$
 
 The first two terms come from the Gaussian integral bound for $c_0\ge1$ and $R,T\ge0$. The last term bounds the Gaussian tail outside $[-\pi,\pi]$ after division by $\sqrt{2\pi}$, for $v>0$. Each half-line tail integral is at most $e^{-v\pi^2/2}/(v\pi)$.
 
-The rounded form is the interval returned by `density_bounds`. Put $z=(k-\sum_j\mu_j)^2/(2v)$. Put $\sigma=\lfloor\sqrt v\,2^{48}\rfloor$. Let the lower exponential bound be $\max(0,E_{19}(-z))$, where $E_{19}$ is the Taylor polynomial of degree $19$. Let the upper exponential bound be $E_{18}(-z)$. Then $\sqrt{2\pi}$ times the point probability lies between the lower exponential bound times $2^{48}/(\sigma+1)$, minus the grouped error, and the upper exponential bound times $2^{48}/\sigma$, plus the grouped error, with the lower endpoint also truncated at $0$. In [local_bounds.py](local_bounds.py), $\sigma$ is computed by an integer square root of the scaled rational variance. The exponential bounds are the degree $19$ and degree $18$ Taylor sums in the code. The code uses `Fraction` and integer square roots in these steps.
+The rounded form is the interval returned by `density_bounds`. Put $z=(k-\sum_j\mu_j)^2/(2v)$. Put $\sigma=\lfloor\sqrt v\,2^{48}\rfloor$. Let the lower exponential bound be $\max(0,E_{19}(-z))$, where $E_{19}$ is the Taylor polynomial of degree $19$. Let the upper exponential bound be $E_{18}(-z)$. Then $\sqrt{2\pi}$ times the point probability lies between the lower exponential bound times $2^{48}/(\sigma+1)$, minus the grouped error, and the upper exponential bound times $2^{48}/\sigma$, plus the grouped error, with the lower endpoint also truncated at $0$. In [local_bounds.py](../verification/local_bounds.py), $\sigma$ is computed by an integer square root of the scaled rational variance. The exponential bounds are the degree $19$ and degree $18$ Taylor sums in the code. The code uses `Fraction` and integer square roots in these steps.
 
 For the valley comparison, sum the two pure lower bounds at each outer index and subtract an upper bound on their intersection coefficient. At the middle index, sum the two pure upper bounds and the upper bound on the residual coefficient. The table gives the verified indices. The program also verifies larger examples with a separate method that compares the masses of three equal-width windows by Bernstein's inequality (Boucheron, Lugosi and Massart 2013). For these, the mixed status bound uses $2\binom{m}{2j}$ arrangements with $j$ transitions of each type. Each such status contributes at most $e^j$ relative to the larger pure mass. Thus the residual is at most $m^2e/(1-m^2e)$ when $m^2e<1$. Every residual status is nonconstant. Some nonconstant statuses are already in a pure family, which only enlarges this upper bound.
 
@@ -360,14 +370,14 @@ The window certificate uses the one-sided Bernstein bound (Boucheron, Lugosi and
 
 In Lean, `Bernstein.lean` proves this one-sided bound for independent centered finite variables with nonnegative normalized weights, term magnitudes at most $w$, and $V>0$. It also proves $e^{-z}\le(1+z/32)^{-32}$ for $z\ge0$. It gives the corresponding two-sided rational bound with a factor of $2$. The factorial step is stated there as $2\cdot3^n\le(n+2)!$.
 
-Run from this directory with Python and `python-flint` 0.9.0.
+Run from `verification/` with Python and `python-flint` 0.9.0.
 
 ```sh
 python3 -B verify.py --integer-check
 python3 -B scan.py
 ```
 
-The recorded replay is in [certificates.txt](certificates.txt). The safety factor in the parameter search `scan.py` gives larger parameters than the certified table. The full integer polynomial is computed only on the small graphs used to check the formulas. The larger graph checks compare directed rational bounds on selected coefficients or window masses. The optional integer check compares explicit FLINT integer bounds at the three split indices for minimum degree 3.
+The recorded replay is in [certificates.txt](../verification/certificates.txt). The safety factor in the parameter search `scan.py` gives larger parameters than the certified table. The full integer polynomial is computed only on the small graphs used to check the formulas. The larger graph checks compare directed rational bounds on selected coefficients or window masses. The optional integer check compares explicit FLINT integer bounds at the three split indices for minimum degree 3.
 
 ### Smaller finite witnesses
 
@@ -429,7 +439,7 @@ $$
 
 Fix the variable selection and let $h$ count the forced clauses. The free clauses give a factor $((1+z)/2)^{C-h}$ relative to their weight at $1$. For $h\le C/2$, use $|\cos(\theta/2)|\le e^{-\theta^2/8}$ for $|\theta|\le\pi$. For $h>C/2$, each variable selection permits at most $2^{C/2}$ clause selections. Divide the resulting bound $2^{m(p+bq)+C/2}$ by $2^{C+mbq}$ to get the second term. For total domination every clause is free, so omit the second term. The additional bipartite factors have modulus at most their values at $1$. For the normalized relaxed polynomial, multiply the second term by two.
 
-The verifier evaluates these expressions with outward-rounded Arb and Acb balls. It checks that the upper endpoint at the middle index is below both outer lower endpoints. To reproduce the original ordinary and the smaller certificates, run
+The verifier evaluates these expressions with outward-rounded Arb and Acb balls. It checks that the upper endpoint at the middle index is below both outer lower endpoints. To reproduce the original ordinary and the smaller certificates, run this command from `verification/`:
 
 ```sh
 uv run --with python-flint==0.9.0 --with numpy python -B ordinary.py --check --certify --smaller
@@ -443,11 +453,11 @@ Indeed, apply $\cos x\le1-2x^2/\pi^2$ for $0\le x\le\pi$ at $x=\pi\min(j,N-j)/N$
 $$
  P(r)/r^{k+N}+P(v)/v^{\max(0,k-N)}.
 $$
-These bounds use rational inputs for the error factors. For ordinary bipartite graphs the second calculation bounds the entire discarded proper-anchor count by $2^d$ and the uncovered count by $m(p+bq)2^{-2\min(p,q)}D_s(1)$ before normalization. The program checks all 28 cases with these bounds. See [the output](grid-certificates.txt).
+These bounds use rational inputs for the error factors. For ordinary bipartite graphs the second calculation bounds the entire discarded proper-anchor count by $2^d$ and the uncovered count by $m(p+bq)2^{-2\min(p,q)}D_s(1)$ before normalization. The program checks all 28 cases with these bounds. See [the output](../verification/grid-certificates.txt).
 
 **Lean evaluation.** For the 22 coefficient comparisons that use the grid in Lean, take $N=8(\lfloor\sqrt n\rfloor+1)+1$ and keep the same rule for the first omitted index $t$. Put $T=\lfloor\sqrt n/4\rfloor+1$. Use $r=((T+1)/T)^2$ and $v=1/r$. Divide by $2^{mq(2p+b)}$ in all four families, retaining the anchor factors in the numerator. These choices change the error bounds, so Lean checks the final inequalities again.
 
-In the Lean definitions, each complex enclosure has integer center coordinates and an integer radius in units of $2^{-160}$. Starting with a linear approximation to $\exp(i\pi/(N2^{80}))$ with an explicit remainder bound, 80 squarings enclose $\exp(i\pi/N)$. Its even powers give the grid. Lean bounds the rounding errors in the matrix powers, the omitted frequencies, the alias terms and the graph corrections. For the two additional window comparisons, multiply the polynomial by $1+x+\cdots+x^{w-1}$. Its coefficient at $k$ sums the original coefficients from $k+1-w$ through $k$. This verifies the bounds on all six interval masses in [certificates.txt](certificates.txt). The degree-five example has order $4664621$ and $w=4039$. Relative to the larger pure family, each outer mass is at least $0.379403$ and the middle mass is at most $0.377044$. For degree ten the order is $1008246932$ and $w=61117$. The corresponding bounds are $0.380274$ and $0.380140$.
+In the Lean definitions, each complex enclosure has integer center coordinates and an integer radius in units of $2^{-160}$. Starting with a linear approximation to $\exp(i\pi/(N2^{80}))$ with an explicit remainder bound, 80 squarings enclose $\exp(i\pi/N)$. Its even powers give the grid. Lean bounds the rounding errors in the matrix powers, the omitted frequencies, the alias terms and the graph corrections. For the two additional window comparisons, multiply the polynomial by $1+x+\cdots+x^{w-1}$. Its coefficient at $k$ sums the original coefficients from $k+1-w$ through $k$. This verifies the bounds on all six interval masses in [certificates.txt](../verification/certificates.txt). The degree-five example has order $4664621$ and $w=4039$. Relative to the larger pure family, each outer mass is at least $0.379403$ and the middle mass is at most $0.377044$. For degree ten the order is $1008246932$ and $w=61117$. The corresponding bounds are $0.380274$ and $0.380140$.
 
 ## Graph operations
 
@@ -459,7 +469,9 @@ $$
 
 A vertex in a fiber has a selected neighbor exactly when the projection of the selection meets the open neighborhood of that fiber's base vertex. Each occupied fiber gives the factor $Y_t$. This proves the identity, including graphs with isolated vertices.
 
-**A finite central mode criterion.** Suppose $M$ tests each have size at least $\ell$, and $M(\ell+1)\le 2^\ell$. At each rank $k\ge\lceil n/2\rceil$, a uniform $k$-set misses a test of size $s$ with probability at most $2^{-s}$. Each additional excluded element reduces the number of choices by at least half. Charge one miss and at most $s$ repairs to each missed test. Since $(s+1)2^{-s}$ is nonincreasing, the number of invalid sets plus the number of repairs is at most
+**Theorem 6 (Finite central mode criterion).** Suppose $M$ tests on an $n$-element set each have size at least $\ell$, and $M(\ell+1)\le 2^\ell$. Then the hitting-set polynomial has a mode at $\lceil n/2\rceil$.
+
+At each rank $k\ge\lceil n/2\rceil$, a uniform $k$-set misses a test of size $s$ with probability at most $2^{-s}$. Each additional excluded element reduces the number of choices by at least half. Charge one miss and at most $s$ repairs to each missed test. Since $(s+1)2^{-s}$ is nonincreasing, the number of invalid sets plus the number of repairs is at most
 $$
  \binom nk M(\ell+1)2^{-\ell}\le \binom nk.
 $$
@@ -467,7 +479,9 @@ Thus the number of repairs is at most $a_k$. The addition count from the upper b
 
 A strict valley need not survive a blow-up. The split witness of order $196800$ has a strict valley. Its tenfold independent blow-up has order $1968000$ and minimum degree $30$. For its open neighborhoods, $1968000\cdot31=61008000<2^{30}$. The finite criterion gives a unimodal total domination polynomial with a mode at $984000$. In general, a nonunimodal blow-up of order $N$ must satisfy $t\delta(G)\le\tfrac12\log_2 N+\log_2\log_2 N+O(1)$ by the upper bound above.
 
-The lower construction also gives a positive result for independent blow-ups. Choose $a=t$, $b=2t$, and form the bipartite graph from the block construction as a $t$-fold blow-up. Before blowing up, use respective bundle widths $1$ and $2$, one vertex per clause, three anchors, and one dummy. After blowing up, the block weights are exactly those in the proof with $a=t$ and $b=2t$, and the free clause and dummy count is multiplied by $t$. The anchor choice is nonempty among $3t$ vertices. All the count and mean comparisons still hold. The order is $\Theta(t m2^{3t})$ and the mean separation is $\Theta(mt)$. For $t\ge14$, take $m=K(\lfloor 2^{3t}/(9t)\rfloor+1)$ with the same $K$ as above. The resulting connected bipartite blow-ups are nonunimodal, have minimum degree $3t$, and have order $n$ with $K4^{3t}\le9n\le 2K^2 4^{3t}$. In particular $t$ can grow proportionally to the logarithm of the final order.
+**Theorem 7 (Growing independent blow-ups).** For every $t\ge 14$, there is a connected bipartite $t$-fold independent blow-up of minimum degree $3t$ with a nonunimodal total domination polynomial and order $\Theta(4^{3t})$.
+
+Choose $a=t$, $b=2t$, and form the bipartite graph from the block construction as a $t$-fold blow-up. Before blowing up, use respective bundle widths $1$ and $2$, one vertex per clause, three anchors, and one dummy. After blowing up, the block weights are exactly those in the proof with $a=t$ and $b=2t$, and the free clause and dummy count is multiplied by $t$. The anchor choice is nonempty among $3t$ vertices. All the count and mean comparisons still hold. The order is $\Theta(t m2^{3t})$ and the mean separation is $\Theta(mt)$. For $t\ge14$, take $m=K(\lfloor 2^{3t}/(9t)\rfloor+1)$ with the same $K$ as above. The resulting connected bipartite blow-ups are nonunimodal, have minimum degree $3t$, and have order $n$ with $K4^{3t}\le9n\le 2K^2 4^{3t}$. In particular $t$ can grow proportionally to the logarithm of the final order.
 
 **Clique blow-up.** Write $I(P)$ for the isolated vertices of $G[P]$. A projection $P$ must ordinarily dominate $G$. A selected fiber whose vertex lies in $I(P)$ must have at least two chosen vertices. All other selected fibers need only be nonempty. Hence
 
@@ -489,7 +503,9 @@ This identity is due to Latheeshkumar (2017, Theorem 5.2.1).
 
 Here is a finite sufficient condition for two strict valleys. Suppose each of $[x,x+w]$ and $[y,y+w]$ contains at least $9/20$ of the ordinary dominating sets by size, where $x,y,w$ are nonnegative integers and $x+4w+1<y$. In the square, the three intervals of length $2w+1$ starting at $2x,x+y,2y$ receive fractions at least $81/400,162/400,81/400$, respectively, by pairing sets from the two original intervals. Pairs with at least one set outside the original intervals have fraction at most $1-(9/10)^2=76/400$. Between each two consecutive sum intervals there is room for another interval of the same length. Only those outside pairs can contribute to either intervening interval. Thus the three maxima and two intervening minima give two strict valleys with a common central peak.
 
-**Two valleys at every sufficiently large even order.** Take the bipartite ordinary witness $H$ of order $n$ above. Set $x=\lfloor\mu_R-\Delta/10\rfloor_+$, $y=\lfloor\mu_L-\Delta/10\rfloor_+$ and $w=\lfloor\Delta/5\rfloor+1$, where the subscript truncates negative values to zero. Each interval contains the integer sizes within $3\Delta/32$ of its mean. For $\Delta\ge64$, we have $x\le\mu_R$, $y>\mu_L-\Delta/10-1$ and $4w+1\le4\Delta/5+5$, so $x+4w+1<y$. The ordinary lower bound gives the required fraction $9/20$ in both intervals.
+**Theorem 8 (Two valleys in a prism).** For every sufficiently large even $N$, there is a connected bipartite prism of order $N$ and minimum degree $\tfrac12\log_2 N+\log_2\log_2 N+O(1)$ whose total domination polynomial has two strict valleys.
+
+Take the bipartite ordinary witness $H$ of order $n$ above. Set $x=\lfloor\mu_R-\Delta/10\rfloor_+$, $y=\lfloor\mu_L-\Delta/10\rfloor_+$ and $w=\lfloor\Delta/5\rfloor+1$, where the subscript truncates negative values to zero. Each interval contains the integer sizes within $3\Delta/32$ of its mean. For $\Delta\ge64$, we have $x\le\mu_R$, $y>\mu_L-\Delta/10-1$ and $4w+1\le4\Delta/5+5$, so $x+4w+1<y$. The ordinary lower bound gives the required fraction $9/20$ in both intervals.
 
 The prism is connected and bipartite. It has order $N=2n$ and minimum degree $d+1$. Changing $n$ to $2n$ changes the logarithmic expression by at most $3/2$ for $n\ge2$. Together with the upper bound this gives
 $$
@@ -501,13 +517,15 @@ with two strict valleys. Section 8 of MacKenzie (2026) combines Latheeshkumar's 
 
 ## Formalization and reproducibility
 
-The [Lean project](lean/) proves both thresholds, the graph classifications, the unpadded order bounds, the finite central-mode criterion, the blow-up results, and the two-valley prism theorem using only standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`).
+The PDF attachment `supplement.zip` contains the Lean proofs, verification scripts, certificates, and manuscript sources. Extract it and follow the instructions in [README.md](../README.md).
+
+The [Lean project](../mathlib/) proves both thresholds, the graph classifications, the unpadded order bounds, the finite central-mode criterion, the blow-up results, and the two-valley prism theorem using only standard Lean axioms (`propext`, `Classical.choice`, and `Quot.sound`).
 
 The 28 finite coefficient comparisons are split by method: six use exact integer bounds (the four original degree-three cases and the original total degree-five pair), while the other 22 use the complex grid method in Lean. Two additional total split examples use grid interval comparisons for the window masses. Each of these 30 concrete comparisons reduces to one integer inequality checked with Lean's native evaluator, while all surrounding error bounds and graph reductions are proved in Lean; these finite proofs therefore also rely on Lean's compiler and runtime for those evaluations. The tenfold blow-up example reuses the original degree-three split certificate and adds no new native comparison of its own.
 
 The general local estimates also have Lean proofs using only standard axioms: `LocalLimit.lean` and its dependencies prove the grouped local error bound and the rounded density interval stated above; `Bernstein.lean` proves the one-sided and rational Bernstein bounds; and `CyclicResidual.lean` proves the mixed-status residual bound $m^2e/(1-m^2e)$. These prove the general estimate statements and do not replay the Python evaluations for the concrete witnesses.
 
-The Python scripts are independent checks rather than inputs to the Lean proofs: `local_bounds.py` and `verify.py` use directed rational arithmetic, `ordinary.py` uses Arb and Acb balls with different grid parameters from the Lean grid proof, and `scan.py` performs the floating-point parameter searches. See the [coverage notes](AUDIT.md#6-lean-proof-inventory) and [AUDIT.md](AUDIT.md#7-verification-scope) for the proof dependencies and the scope of each method.
+The Python scripts are independent checks rather than inputs to the Lean proofs: `local_bounds.py` and `verify.py` use directed rational arithmetic, `ordinary.py` uses Arb and Acb balls with different grid parameters from the Lean grid proof, and `scan.py` performs the floating-point parameter searches. See the [coverage notes](../mathlib/README.md#results) and [mathlib/README.md](../mathlib/README.md#verification-scope) for the proof dependencies and the scope of each method.
 
 ## Open problems
 

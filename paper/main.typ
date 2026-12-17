@@ -24,10 +24,11 @@ finite counterexamples.
 
 = Introduction
 <introduction>
-Let $U_o\(n\)$ and $U_t\(n\)$ be the least integers $d$ such that every
+Let $U_o\(n\)$ and $U_t\(n\)$ be the least nonnegative integers $d$ such that every
 graph of order $n$ and minimum degree at least $d$ has a unimodal
-ordinary or total domination polynomial, respectively. We prove that
-both thresholds equal
+ordinary or total domination polynomial, respectively.
+
+#strong[Theorem 1 (Degree thresholds).] As $n$ tends to infinity, both thresholds equal
 
 $ 1 / 2 log_2 n + log_2 log_2 n + O\(1\). $
 
@@ -51,15 +52,13 @@ The domination polynomial was introduced by Alikhani and Peng
 unimodal. Alikhani and Jafari stated the corresponding unimodality
 conjecture for total domination polynomials @alikhani-jafari2016
 (Conjecture 2.9) and studied their roots @alikhani-jafari2016
-@alikhani-jafari. Alikhani and Jahari @alikhani-jahari2017 and later
-authors established unimodality for several graph families, including
-spiders, lollipops, and monotonic portions of the coefficient sequence
-@burcroff-obrien2023, large graphs with a universal vertex
-@zhang2021universal, powers of paths and cycles @galvin-zhang2024powers,
-and nearly well-dominated trees @beaton-schoonhoven2024. Du, Heilman and
-Panova @du-heilman-panova2026 found trees and graphs whose dominating
-set sequences fail log-concavity, using AI tools; those failures are not
-valleys and do not refute unimodality.
+@alikhani-jafari. Alikhani and Jahari @alikhani-jahari2017 proved unimodality for several
+graph families. Burcroff and O’Brien @burcroff-obrien2023 proved it for
+spiders with at most 400 legs and for lollipop graphs. Other cases include
+large graphs with a universal vertex @zhang2021universal, powers of paths
+and cycles @galvin-zhang2024powers, and nearly well-dominated trees
+@beaton-schoonhoven2024. Du, Heilman and
+Panova @du-heilman-panova2026 constructed trees whose domination sequences fail log-concavity. Such a failure alone does not imply a strict valley.
 
 On the minimum-degree side, Beaton and Brown @beaton-brown2022 (Theorem
 3.2) proved that $delta\(G\) >= 2 log_2 n$ forces unimodality of the
@@ -94,10 +93,7 @@ many valleys.
 The present paper proves the sharp plain-unimodality threshold
 $1 / 2 log_2 n + log_2 log_2 n + O\(1\)$ for both ordinary and total
 domination. The leading coefficient is half the central-mode coefficient.
-Connected split and connected bipartite graphs attain the threshold at
-every sufficiently large order. At the same degree scale, a connected
-bipartite prism has two strict valleys in its total domination polynomial
-at every sufficiently large even order. Our block constraints adapt the
+The counterexamples in Theorem 2 match both thresholds up to an additive constant at every sufficiently large order. Theorem 8 gives two strict valleys at the same degree scale for every sufficiently large even order. Our block constraints adapt the
 two-family mechanism of Bhattacharyya and Kahn @bhattacharyya-kahn
 (Section 2 and Lemma 2; see also the remark in Section 3). The new
 ingredients here are the unequal bundle widths, the balancing argument on
@@ -107,7 +103,9 @@ certificates are formalized in Lean.
 
 = Lower bound for every sufficiently large order
 <lower-bound-for-every-sufficiently-large-order>
-Use a bipartite block graph $J$ with $m$ indices on each side. An edge
+#strong[Theorem 2 (Connected counterexamples).] For each of the two polynomials and every sufficiently large $n$, there are a connected split graph and a connected bipartite graph of order $n$ whose polynomial is nonunimodal. Each graph has minimum degree at least $1/2 log_2 n + log_2 log_2 n - C$ for an absolute constant $C$.
+
+We first prove the total domination case. Use a bipartite block graph $J$ with $m$ indices on each side. An edge
 in $J$ imposes a constraint between the two blocks. Fix
 $epsilon.alt = 1\/256$ and $D = 262144$. For each positive $m$, there is
 a $J$ with the following properties.
@@ -269,9 +267,8 @@ $n$. Since the windows have equal size, the maximum coefficient in each
 outer window exceeds the minimum coefficient in the middle window. This
 gives the strict valley.
 
-For a family without padding, take $m=K(floor(2^d/d^2)+1)$ with
-$K = 3 times 10^(11)$. For every $d >= 42$, the two realizations have
-orders $n$ satisfying
+#strong[Theorem 3 (Unpadded witnesses).] For total domination, take $m=K(floor(2^d/d^2)+1)$ with
+$K = 3 times 10^(11)$. For every $d >= 42$, both unpadded graphs have minimum degree $d$, a nonunimodal total domination polynomial, and order $n$ satisfying
 
 $ K 4^d <= n d^2 <= 2 K^2 4^d. $
 
@@ -284,7 +281,7 @@ argument. Thus the unpadded orders are $Theta(4^d/d^2)$.
 
 = Lower bound for ordinary domination
 <lower-bound-for-ordinary-domination>
-Use the same block graph $J$, bundle widths $a\,b$, and constant $P$ as
+We now prove the ordinary domination case of Theorem 2. Use the same block graph $J$, bundle widths $a\,b$, and constant $P$ as
 above. Replace each clause by $t$ independent copies with the same
 neighbors, where $t$ is a fixed positive integer specified below. The
 two graph realizations still have minimum degree $d$ and are connected.
@@ -518,14 +515,15 @@ at every sufficiently large order.
 
 = Upper bound for unimodality
 <upper-bound-for-unimodality>
-The argument applies to sets that meet each member of any list of at
-most $n$ subsets of an $n$-element ground set. Use open neighborhoods
-for total domination and closed neighborhoods for ordinary domination.
-Suppose all members of the list have size at least
+#strong[Theorem 4 (Hitting sets).] Let $n >= 2^(65536)$ and consider at most $n$ subsets of an $n$-element set. Suppose each subset has size at least
 
 $ ell = ceil(1 / 2 log_2 n + log_2 log_2 n + 12) . $
 
-Call a set #emph[valid] if it meets the list. For a valid set $S$, let
+Let $a_k$ count the $k$-element sets that meet every member of this family. Then the sequence of counts is unimodal.
+
+Open and closed neighborhoods give the two upper bounds in Theorem 1. Theorem 2 supplies the lower bounds. The argument below works for all sufficiently large $n$. The Lean proof gives the explicit cutoff above.
+
+Call a set #emph[valid] if it meets every member of the family. For a valid set $S$, let
 $B\(S\)$ count the selected elements whose individual deletion makes $S$
 invalid. Let $C\(S\)$ count unordered pairs of individually deletable
 elements whose simultaneous deletion makes $S$ invalid. Each element
@@ -667,6 +665,8 @@ vertex have the zero polynomial.
 
 = Exact finite witnesses
 <exact-finite-witnesses>
+#strong[Theorem 5 (Finite counterexamples).] For each minimum degree in $\{3, 5, 10, 12\}$ and each of the two polynomials, there are connected split and connected bipartite graphs of that minimum degree with a strict valley.
+
 A simpler cyclic block graph gives smaller finite certificates. Use $m$
 blocks on each side, $p$ singleton bundles in every left block, and $q$
 bundles of width $b$ in every right block. Join right block $i$ to left
@@ -835,7 +835,7 @@ $e^(- z) lt.eq \(1 + z\/32\)^(- 32)$ for $z gt.eq 0$. It gives the
 corresponding two-sided rational bound with a factor of $2$. The
 factorial step is stated there as $2 dot.op 3^n lt.eq (n + 2)!$.
 
-In the accompanying repository, run with Python and `python-flint` 0.9.0:
+In `verification/` in the supplement (Section 7), run these commands with `python-flint` 0.9.0.
 
 ```sh
 python3 -B verify.py --integer-check
@@ -958,7 +958,7 @@ polynomial the second term may increase by a factor of at most two.
 The verifier evaluates the bounds with outward-rounded Arb and Acb
 balls. The upper endpoint at the middle index must lie below both
 outer lower endpoints. To reproduce the original ordinary and the
-smaller certificates, run `ordinary.py`:
+smaller certificates, run `ordinary.py` from `verification/`:
 
 ```sh
 uv run --with python-flint==0.9.0 --with numpy \
@@ -1020,8 +1020,10 @@ of the selection meets the open neighborhood of that fiber's base
 vertex. Each occupied fiber gives the factor $Y_t$. This proves the
 identity, including graphs with isolated vertices.
 
-#strong[Finite central mode criterion.] Suppose $M$ tests each have
-size at least $ell$, and $M(ell+1) <= 2^ell$. At each rank
+#strong[Theorem 6 (Finite central mode criterion).] Suppose $M$ tests on an $n$-element set each have
+size at least $ell$, and $M(ell+1) <= 2^ell$. Then the hitting-set polynomial has a mode at $ceil(n/2)$.
+
+At each rank
 $k >= ceil(n/2)$, a uniform $k$-set misses a test of size $s$ with
 probability at most $2^(-s)$. Each additional excluded element reduces
 the number of choices by at least half. Charge one miss and at most
@@ -1043,8 +1045,9 @@ a nonunimodal blow-up of order $N$ must satisfy
 $t delta\(G\)lt.eq 1 / 2 log_2 N + log_2 log_2 N + O\(1\)$ by the upper
 bound above.
 
-The lower construction also gives a positive result for independent
-blow-ups. Choose $a = t$, $b = 2 t$, and form the bipartite graph from
+#strong[Theorem 7 (Growing independent blow-ups).] For every $t >= 14$, there is a connected bipartite $t$-fold independent blow-up of minimum degree $3t$ with a nonunimodal total domination polynomial and order $Theta(4^(3t))$.
+
+Choose $a = t$, $b = 2 t$, and form the bipartite graph from
 the block construction as a $t$-fold blow-up. Before blowing up, use
 respective bundle widths $1$ and $2$, one vertex per clause, three
 anchors, and one dummy. After blowing up, the block weights are exactly
@@ -1096,8 +1099,9 @@ outside pairs can contribute to either intervening interval. Thus the
 three maxima and two intervening minima give two strict valleys with a
 common central peak.
 
-#strong[Two valleys at every sufficiently large even order.] Take
-the bipartite ordinary witness $H$ of order $n$ above.
+#strong[Theorem 8 (Two valleys in a prism).] For every sufficiently large even $N$, there is a connected bipartite prism of order $N$ and minimum degree $1/2 log_2 N + log_2 log_2 N + O(1)$ whose total domination polynomial has two strict valleys.
+
+Take the bipartite ordinary witness $H$ of order $n$ above.
 Set $x=floor(mu_R-Delta/10)_+$, $y=floor(mu_L-Delta/10)_+$ and
 $w=floor(Delta/5)+1$, where the subscript truncates negative values
 to zero. Each interval contains the integer sizes within $frac(3 Delta,32)$
@@ -1125,7 +1129,10 @@ sequences is log-concave, so this family gives no strict valleys.
 
 = Formalization and reproducibility
 <formalization-and-reproducibility>
-The accompanying Lean project (`lean/`) proves both thresholds, the graph
+#pdf.attach("supplement.zip")
+The PDF attachment `supplement.zip` contains the Lean proofs, verification scripts, certificates, and manuscript sources. Save the attachment, extract it, and follow the instructions in `README.md`.
+
+The accompanying Lean project (`mathlib/`) proves both thresholds, the graph
 classifications, the unpadded order bounds, the finite central-mode
 criterion, the blow-up results, and the two-valley prism theorem using
 only standard Lean axioms (`propext`, `Classical.choice`, and
@@ -1152,10 +1159,10 @@ $m^2 e\/\(1 - m^2 e\)$. These prove the general estimate statements and
 do not replay the Python evaluations for the concrete witnesses.
 
 The Python scripts are independent checks rather than inputs to the Lean
-proofs: `local_bounds.py` and `verify.py` use directed rational
+proofs. They are in `verification/`: `local_bounds.py` and `verify.py` use directed rational
 arithmetic, `ordinary.py` uses Arb and Acb balls with different grid
 parameters from the Lean grid proof, and `scan.py` performs the
-floating-point parameter searches. See `AUDIT.md` in the repository for
+floating-point parameter searches. See `mathlib/README.md` in the supplement for
 the full theorem inventory, proof dependencies, and scope of each method.
 
 = Open problems
@@ -1165,4 +1172,5 @@ are not determined here. Determining the least minimum degree that forces
 unimodality for small orders, as well as the minimal orders of
 nonunimodal witnesses at fixed minimum degree, also remains open.
 
-#bibliography("references.bib", title: "References", style: "ieee")
+#set text(size: 10pt)
+#bibliography("refs.bib", title: "References", style: "ieee")

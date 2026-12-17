@@ -1,52 +1,58 @@
-# Minimum-Degree Threshold for Unimodality of Domination and Total Domination Polynomials
+# Minimum degree for unimodal domination and total domination polynomials
 
-This paper gives the sharp minimum-degree scale for unimodality of ordinary and total domination polynomials. Both thresholds are
+Code and data for the paper
 
-$$U(n) = \tfrac{1}{2}\log_2 n + \log_2 \log_2 n + O(1).$$
+> Andrew MacKenzie, *Minimum degree for unimodal domination and total domination polynomials* (2026).
 
-The upper bound applies to hitting-set polynomials. Connected split and bipartite graphs give matching lower bounds for both polynomials at every sufficiently large order. At every sufficiently large even order, a connected bipartite prism at this degree scale has two strict valleys in its total domination polynomial. For total domination, the threshold for a *central mode* at $\lceil n/2 \rceil$ is $\log_2 n + \log_2 \log_2 n + O(1)$. [Theorem C of the counterexample paper](https://doi.org/10.5281/zenodo.24880133).
+For both polynomials, the least minimum degree that forces unimodality on all graphs of order $n$ is
 
-## Contents
+$$\tfrac{1}{2}\log_2 n + \log_2 \log_2 n + O(1).$$
 
-- [Preprint PDF](preprint.pdf) and [Typst source](preprint.typ) — The typeset manuscript. Run `typst compile preprint.typ preprint.pdf` to rebuild the PDF.
-- [references.bib](references.bib) — Bibliography for the preprint and the report.
-- [REPORT.md](REPORT.md) — Manuscript with the upper bound (via product-measure thinning, Harris's inequality, and a second-moment bound on essential vertices), the matching lower bounds for both polynomials (connected split and bipartite block-expander constructions), and exact finite witnesses at minimum degrees $\delta = 3, 5, 10, 12$.
-- [verify.py](verify.py) — Exact rational / directed-rounding verifier reproducing [certificates.txt](certificates.txt) (plus brute-force checks on small graphs and FLINT verification at $\delta = 3$).
-- [local_bounds.py](local_bounds.py) — Explicit Fourier-inversion point-probability bounds used by `verify.py`.
-- [scan.py](scan.py) — Parameter search script for finite cyclic block-graph witnesses.
-- [certificates.txt](certificates.txt) — Recorded exact certificates for split and bipartite witnesses at $\delta = 3, 5, 10, 12$.
-- [ordinary.py](ordinary.py) — Ordinary-domination transfer formulas, a floating-point search, and rigorous coefficient bounds for the original ordinary witnesses and smaller witnesses for both polynomials.
-- [Lean project](lean/) — Proves both threshold theorems and the graph classifications. It checks the unpadded order bounds, independent blow-ups of growing size and the two-valley prism theorem. It also contains proofs of the grouped local error bound and rounded density interval, the Bernstein bounds, and the cyclic mixed-residual bound.
-- [Grid certificates](grid-certificates.txt) — Python checks all 28 coefficient comparisons with Arb and Acb. Lean independently verifies all 28 comparisons and the two additional interval comparisons in [certificates.txt](certificates.txt). The Python grid check uses different grid parameters from the Lean grid proof. Neither the Python code nor its saved output is an input to the Lean proofs.
-- [AUDIT.md](AUDIT.md) — Proof review, theorem locations and verification scope.
+The upper bound applies to every hitting-set polynomial. Connected split and bipartite graphs give matching lower bounds at every sufficiently large order. At every sufficiently large even order, a connected bipartite prism at this degree scale has two strict valleys in its total domination polynomial. The paper also gives finite counterexamples at minimum degrees 3, 5, 10, and 12. It follows [*Counterexamples to the Unimodality of Total Domination Polynomials*](https://doi.org/10.5281/zenodo.24519567).
 
-## Quick Check
+These results are checked in Lean 4. The general theorems use only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The 30 finite comparisons also use `native_decide`, so they rely on Lean's compiler and runtime.
 
-```sh
-uv run --with python-flint==0.9.0 python -B verify.py --integer-check | diff - certificates.txt
-uv run --with python-flint==0.9.0 --with numpy python -B ordinary.py --check --certify --smaller
-uv run --with python-flint==0.9.0 --with numpy python -B ordinary.py --check --grid-check | diff - grid-certificates.txt
-```
+## Layout
 
-Use a shell with `pipefail` enabled so that errors in the Python commands propagate. The first command compares the total domination certificates with the saved output. The second checks the transfer formulas on small graphs and reproduces the ordinary and smaller certificates at degrees $3,5,10,12$.
+- `paper/`: Typst source, bibliography, and PDF.
+  - `REPORT.md` is a Markdown version of the paper.
+  - `make_supplement.py` builds `supplement.zip`, which the PDF includes as an attachment.
+- `mathlib/`: the Mathlib formalization. [mathlib/README.md](mathlib/README.md) lists the theorem names, build commands, and scope.
+- `verification/`: independent Python checks.
+  - `verify.py` and `local_bounds.py` check the original total domination witnesses with directed rational bounds. `certificates.txt` is the saved output.
+  - `ordinary.py` checks the ordinary and smaller witnesses. It also checks all 28 coefficient comparisons with a second method. `grid-certificates.txt` is the saved output.
+  - `scan.py` is the parameter search.
+  - [AUDIT.md](verification/AUDIT.md) is a step-by-step review of the proofs and the certificate code.
 
-The third command checks all 28 cases with the second method in the paper. It compares the results with the saved output.
+## Building
 
-## Lean 4
-
-With elan installed, run the following from the repository root. The Lean version and Mathlib revision are pinned in the project.
+Lean proofs (the Lean version and Mathlib revision are pinned):
 
 ```sh
-cd lean
+cd mathlib
 lake exe cache get
 lake build
 lake env lean Audit.lean
 ```
 
-The checked upper bound uses the paper's neighborhood cutoff and an explicit sufficient order of $n\ge 2^{65536}$. The general proofs use only standard Lean axioms. This includes the grouped local-limit estimate, the Bernstein bounds, and the cyclic mixed-residual bound as general statements.
+Python checks (`uv` installs `python-flint` and NumPy):
 
-The finite concrete cases are separate. Six coefficient cases use integer bounds. The other coefficient cases use the Lean grid method. Two more total split examples use grid interval comparisons. Each concrete case has one integer inequality checked with `native_decide`. Those evaluations depend on Lean’s compiler and runtime. The tenfold example reuses the original degree-three split certificate. So it inherits that one native evaluation and adds no new one.
+```sh
+set -o pipefail
+cd verification
+uv run --with python-flint==0.9.0 python -B verify.py --integer-check | diff - certificates.txt
+uv run --with python-flint==0.9.0 --with numpy python -B ordinary.py --check --certify --smaller
+uv run --with python-flint==0.9.0 --with numpy python -B ordinary.py --check --grid-check | diff - grid-certificates.txt
+```
 
-The Python calculations are independent checks. They do not replay in Lean, and Lean does not use them as inputs. The Lean general estimates prove the mathematical bounds. They do not evaluate the Python dyadic or Arb calculations for the concrete witnesses.
+Paper (Typst 0.15 or later):
 
-[Audit.lean](lean/Audit.lean) checks the transitive axiom dependencies of every theorem in the imported project modules. It rejects unexpected axioms and native comparisons outside the listed finite modules. See the [proof inventory](AUDIT.md#6-lean-proof-inventory) for the methods and their scope. See [AUDIT.md](AUDIT.md) for the current module and theorem counts.
+```sh
+cd paper
+python3 make_supplement.py
+typst compile main.typ main.pdf
+```
+
+## License
+
+The code is released under the [MIT License](LICENSE). The paper is released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

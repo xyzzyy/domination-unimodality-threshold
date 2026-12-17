@@ -11,7 +11,7 @@ import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 
-/-! End-to-end local limit estimate of `preprint.typ` lines 679-709, with the
+/-! End-to-end local limit estimate of `paper/main.typ` (Section 5), with the
 final grouped interval of `density_bounds` in `local_bounds.py`.
 
 Only primitive hypotheses are used: independent integer variables `Y i` on

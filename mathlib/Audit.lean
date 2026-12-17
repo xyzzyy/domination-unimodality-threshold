@@ -184,7 +184,7 @@ run_cmd do
       loaded := n.toString :: loaded
   let mut stems : List String := []
   let mut foundDir := false
-  for d in ["DominationUnimodality", "lean/DominationUnimodality"] do
+  for d in ["DominationUnimodality", "mathlib/DominationUnimodality"] do
     try
       for e in ← System.FilePath.readDir d do
         let fn := e.fileName

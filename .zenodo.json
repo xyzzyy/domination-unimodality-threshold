@@ -1,0 +1,29 @@
+{
+  "title": "Minimum degree for unimodal domination and total domination polynomials — Lean 4 Formalization and Verification Code",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "MacKenzie, Andrew",
+      "orcid": "0009-0001-3913-4693"
+    }
+  ],
+  "keywords": [
+    "domination polynomial",
+    "total domination polynomial",
+    "unimodality",
+    "minimum degree",
+    "Lean 4",
+    "Mathlib",
+    "graph theory",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.5281/zenodo.24519567",
+      "relation": "references",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "license": "MIT"
+}
