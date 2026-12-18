@@ -767,11 +767,11 @@ theorem generalCyclicOrdinarySplit_certificate (n p q b : ℕ)
     simp only [eval_mul, eval_add, eval_pow, eval_X, eval_one, one_pow, one_mul]
   have evalR : r.eval 1 = 2 ^ (m * p) * (2 ^ b - 1) ^ (m * q) := by
     rw [show r = _ from rankPolynomial_cyclicPureRight_general m p q b]
-    simp only [eval_mul, eval_add, eval_pow, eval_X, eval_one, one_mul,
+    simp only [eval_mul, eval_add, eval_pow, eval_X, eval_one,
       eval_rankPolynomial_nonempty_fin]
   have evalOverlap : overlap.eval 1 = (2 ^ b - 1) ^ (m * q) := by
     rw [show overlap = _ from rankPolynomial_cyclicPureOverlap_general m p q b]
-    simp only [eval_mul, eval_add, eval_pow, eval_X, eval_one, one_pow, one_mul,
+    simp only [eval_mul, eval_pow, eval_X, one_pow, one_mul,
       eval_rankPolynomial_nonempty_fin]
   have evalBin : bin.eval 1 = 2 ^ C := by simp [bin, eval_pow, eval_add]
   have evalResidual : residual.eval 1 = generalOrdinaryResidualCount m p q b := by

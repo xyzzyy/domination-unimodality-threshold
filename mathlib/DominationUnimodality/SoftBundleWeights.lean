@@ -88,7 +88,7 @@ theorem bundlePattern_separable_sum (block : B → I) (available : Finset B)
       apply prod_congr rfl
       intro v _
       by_cases hv : v ∈ X
-      · simp only [hv, if_true]
+      · simp only [hv, ite_true]
         have localEq : localPatterns v = ((take available v).powerset).erase ∅ := by
           ext P
           simp [localPatterns, hv, card_pos, nonempty_iff_ne_empty, and_comm]

@@ -285,7 +285,7 @@ theorem convSeq_int_eq_sum_Icc {a b : ℕ → ℕ} {H : ℤ} (n : ℕ) (hHn : (n
       have hneg : ¬ (0 : ℤ) ≤ (n : ℤ) - i := by omega
       have hb0 : intExt b ((n : ℤ) - i) = 0 := by
         unfold intExt
-        rw [if_neg hneg]
+        rw [ite_eq_right hneg]
       rw [hb0, mul_zero]
     · have hi_eq : i = -1 := by omega
       rw [hi_eq]

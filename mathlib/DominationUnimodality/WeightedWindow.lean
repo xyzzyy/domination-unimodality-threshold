@@ -46,18 +46,18 @@ theorem weighted_lowerWindow_mass (W : Ω → ℝ) (size : Ω → ℕ) (coupled 
         (if gap / 32 ≤ |coupled x - mean| then W x else 0) +
           (if gap / 32 < |(size x : ℝ) - coupled x| then W x else 0) := by
     by_cases hwinx : size x ∈ lowerWindow center gap
-    · rw [if_pos hwinx]
+    · rw [ite_eq_left hwinx]
       have : (0:ℝ) ≤ (if gap / 32 ≤ |coupled x - mean| then W x else 0) +
           (if gap / 32 < |(size x : ℝ) - coupled x| then W x else 0) := by
         apply add_nonneg <;> split <;> simp [W0 x]
       exact this
-    · rw [if_neg hwinx]
+    · rw [ite_eq_right hwinx]
       by_cases hfar : gap / 32 ≤ |coupled x - mean|
-      · rw [if_pos hfar]
+      · rw [ite_eq_left hfar]
         exact le_add_of_nonneg_right (by split <;> simp [W0 x])
       · by_cases hmoved : gap / 32 < |(size x : ℝ) - coupled x|
-        · rw [if_neg hfar, if_pos hmoved]
-          simp [W0 x]
+        · rw [ite_eq_right hfar, ite_eq_left hmoved]
+          simp
         · exfalso
           apply hwinx
           have hf : |coupled x - mean| < gap / 32 := lt_of_not_ge hfar

@@ -54,7 +54,7 @@ theorem indexedBundleSet_update (q : I → ℕ) (i : I) :
   · subst v
     simp only [mem_indexedBundleSet, Function.update_self, mem_insert, Prod.mk.injEq, true_and]
     omega
-  · simp [mem_indexedBundleSet, Function.update_of_ne h, h, Prod.mk.injEq]
+  · simp [mem_indexedBundleSet, h, Prod.mk.injEq]
 
 /-- Increase the right counts in order, adding one bundle at each step. -/
 theorem exists_rounded_right_path {m qMin qMax : ℕ} (ordered : qMin ≤ qMax) :

@@ -134,7 +134,7 @@ theorem softSSize_window_mass {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra] {
           (Δ / 32 < |softSSize x - softYSize (defectsInStatus (softBlockEdges E) X) x|) := by
       intro x hx
       by_contra hcon
-      push_neg at hcon
+      push Not at hcon
       obtain ⟨h1, h2⟩ := hcon
       apply hx
       calc |softSSize x - softYMean (a:=a) (b:=b) (q:=q) (r:=r) (E:=E) goodExtra X|

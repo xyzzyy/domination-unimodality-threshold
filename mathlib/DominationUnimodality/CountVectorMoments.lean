@@ -54,11 +54,11 @@ theorem incidentCount_one_le_of_support (E : Finset (I × I))
   unfold incidentCount
   have hterm : (1:ℝ) ≤ (if e.1 = j then (u e.2 : ℝ) else (u e.1 : ℝ)) := by
     by_cases h1 : e.1 = j
-    · rw [if_pos h1]
+    · rw [ite_eq_left h1]
       have hne : e.2 ≠ j := fun h => hloop (h1.trans h.symm)
       exact_mod_cast hpos e.2 hsX hne
     · have h2 : e.2 = j := inc.resolve_left h1
-      rw [if_neg h1]
+      rw [ite_eq_right h1]
       have hne : e.1 ≠ j := h1
       exact_mod_cast hpos e.1 hfX hne
   refine hterm.trans (single_le_sum (f := fun c => if c.1 = j then (u c.2 : ℝ) else (u c.1 : ℝ))
@@ -146,7 +146,7 @@ theorem countVectorSupport_conditional_bound (X : Finset I) (j : I) (hq : 0 < q 
           · subst v; simp [hk, hjX]
           · simp [Function.update_of_ne hv, hsupp v hv]
         unfold countVectorSupportWeight
-        rw [if_pos hall, if_pos hk, mul_one]
+        rw [ite_eq_left hall, ite_eq_left hk, mul_one]
       · have hk0 : k = 0 := Nat.eq_zero_of_not_pos hk
         subst k
         have hnot : ¬ (∀ v, 0 < Function.update u j 0 v ↔ v ∈ X) := by
@@ -155,7 +155,7 @@ theorem countVectorSupport_conditional_bound (X : Finset I) (j : I) (hq : 0 < q 
           rw [Function.update_self] at hj
           exact absurd (hj.mpr hjX) (lt_irrefl 0)
         unfold countVectorSupportWeight
-        rw [if_neg hnot, if_neg hk, mul_zero]
+        rw [ite_eq_right hnot, ite_eq_right hk, mul_zero]
     have hsum (F : ℕ → ℝ) :
         (∑ a : Fin (q j + 1),
           countVectorSupportWeight E q z t X (Function.update u j a.val) * F a.val) =
@@ -174,7 +174,7 @@ theorem countVectorSupport_conditional_bound (X : Finset I) (j : I) (hq : 0 < q 
     rw [hsumF, hsum1]
     exact defectConditional_count_le_two_support E loopless q z X u j hq copies positive
       hvalid hpos (unpenalized j) defect
-  · push_neg at hsupp
+  · push Not at hsupp
     obtain ⟨v, hvj, hfail⟩ := hsupp
     have hz (a : Fin (q j + 1)) :
         countVectorSupportWeight E q z t X (fun w => ((Function.update x j a) w).val) = 0 := by
@@ -187,7 +187,7 @@ theorem countVectorSupport_conditional_bound (X : Finset I) (j : I) (hq : 0 < q 
         rcases hfail with ⟨h1, h2⟩ | ⟨h1, h2⟩
         · exact h2 (hv.mp h1)
         · exact absurd (hv.mpr h2) (by omega)
-      rw [if_neg hnot, mul_zero]
+      rw [ite_eq_right hnot, mul_zero]
     simp [hz]
 
 include loopless copies positive unpenalized in

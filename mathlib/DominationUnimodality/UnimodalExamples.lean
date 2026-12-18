@@ -63,13 +63,13 @@ theorem seqNonempty_intervalLogConcave {r : ℕ} (hr : 0 < r) :
   refine ⟨?_, ?_, ?_⟩
   · intro k hk1 hk2
     unfold seqNonempty
-    rw [if_neg (by omega)]
+    rw [ite_eq_right (by omega)]
     exact Nat.choose_pos hk2
   · intro k hk
     unfold seqNonempty
     by_cases hk0 : k = 0
-    · rw [if_pos hk0]
-    · rw [if_neg hk0]
+    · rw [ite_eq_left hk0]
+    · rw [ite_eq_right hk0]
       exact Nat.choose_eq_zero_of_lt (by rcases hk with h | h <;> omega)
   · intro k
     by_cases hk0 : k = 0
@@ -77,9 +77,9 @@ theorem seqNonempty_intervalLogConcave {r : ℕ} (hr : 0 < r) :
       simp [seqNonempty]
     · have e0 : seqNonempty r k = r.choose k := by simp [seqNonempty, hk0]
       have e1 : seqNonempty r (k + 1) = r.choose (k + 1) := by
-        simp [seqNonempty, show k + 1 ≠ 0 by omega]
+        simp [seqNonempty]
       have e2 : seqNonempty r (k + 2) = r.choose (k + 2) := by
-        simp [seqNonempty, show k + 2 ≠ 0 by omega]
+        simp [seqNonempty]
       rw [e0, e1, e2]
       have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk0
       exact choose_adj_logConcave r k hk1
@@ -107,8 +107,8 @@ theorem unimodal_totalDominationPolynomial_completeBipartite (r s : ℕ)
     UnimodalThrough
       (dominationPolynomial (completeBipartiteGraph (Fin r) (Fin s)) false).coeff (r + s) := by
   classical
-  haveI : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
-  haveI : Nonempty (Fin s) := ⟨⟨0, hs⟩⟩
+  have : Nonempty (Fin r) := ⟨⟨0, hr⟩⟩
+  have : Nonempty (Fin s) := ⟨⟨0, hs⟩⟩
   rw [totalDominationPolynomial_completeBipartite]
   have hcoeff : ∀ k, ((rankPolynomial (fun t : Finset (Fin r) => t.Nonempty)
         * rankPolynomial (fun t : Finset (Fin s) => t.Nonempty)).coeff k)
@@ -167,14 +167,14 @@ theorem seqTop_intervalLogConcave (n : ℕ) : IntervalLogConcave (seqTop n) 2 n 
   refine ⟨?_, ?_, ?_⟩
   · intro k hk1 hk2
     unfold seqTop
-    rw [if_pos hk1]
+    rw [ite_eq_left hk1]
     exact Nat.choose_pos hk2
   · intro k hk
     unfold seqTop
     by_cases h2 : 2 ≤ k
-    · rw [if_pos h2]
+    · rw [ite_eq_left h2]
       exact Nat.choose_eq_zero_of_lt (by rcases hk with h | h <;> omega)
-    · rw [if_neg h2]
+    · rw [ite_eq_right h2]
   · intro k
     by_cases hk2 : 2 ≤ k
     · have e0 : seqTop n k = n.choose k := by simp [seqTop, hk2]
@@ -244,7 +244,7 @@ theorem unimodal_dominationPolynomial_top (n : ℕ) (hn : 0 < n) (closed : Bool)
 theorem hits_bot_true_iff {n : ℕ} (s : Finset (Fin n)) :
     hits (neighborhoodFamily (⊥ : SimpleGraph (Fin n)) true) s ↔ s = univ := by
   rw [hits_neighborhoodFamily_iff]
-  simp only [SimpleGraph.bot_adj, eq_self_iff_true, true_and, false_or]
+  simp only [SimpleGraph.bot_adj, true_and, false_or]
   constructor
   · intro h
     apply Finset.eq_univ_of_forall

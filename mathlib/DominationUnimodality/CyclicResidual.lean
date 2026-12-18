@@ -37,7 +37,7 @@ def cyclicSucc {m : ℕ} (i : Fin m) : Fin m :=
 theorem cyclicSucc_eq_add_one {m : ℕ} [NeZero m] (i : Fin m) :
     cyclicSucc i = i + 1 := by
   apply Fin.ext
-  simp [cyclicSucc, Fin.val_add, Fin.val_one', Nat.add_mod_mod]
+  simp [cyclicSucc, Fin.val_add, Nat.add_mod_mod]
 
 /-- Positions where a cyclic word goes from `false` to `true`. -/
 def cyclicUpSet {m : ℕ} (w : Fin m → Bool) : Finset (Fin m) :=
@@ -133,7 +133,7 @@ theorem cyclicUp_eq_cyclicDown {m : ℕ} (w : Fin m → Bool) :
   rcases Nat.eq_zero_or_pos m with hm | hm
   · subst hm
     simp [cyclicUp, cyclicDown, cyclicUpSet, cyclicDownSet]
-  haveI : NeZero m := ⟨by omega⟩
+  have : NeZero m := ⟨by omega⟩
   let v : Fin m → ℤ := fun i => if w i then 1 else 0
   have hshift : ∑ i, v (cyclicSucc i) = ∑ i, v i := by
     have h := Fintype.sum_bijective (finRotate m) (Equiv.bijective _)
@@ -168,9 +168,9 @@ theorem one_le_cyclicDown_of_cyclicMixed {m : ℕ} {w : Fin m → Bool}
     obtain ⟨i, _, _⟩ := hw
     have := i.isLt
     omega
-  haveI : NeZero m := ⟨by omega⟩
+  have : NeZero m := ⟨by omega⟩
   by_contra hlt
-  push_neg at hlt
+  push Not at hlt
   have hd : cyclicDown w = 0 := by omega
   have hu : cyclicUp w = 0 := by rw [cyclicUp_eq_cyclicDown]; exact hd
   have hT : cyclicTransitionSet w = ∅ := by
@@ -236,7 +236,7 @@ theorem card_cyclicWords_up_down_le (m j : ℕ) :
           simp [cyclicUp, cyclicDown, cyclicUpSet, cyclicDownSet]
         rw [hempty]
         simp
-  haveI : NeZero m := ⟨by omega⟩
+  have : NeZero m := ⟨by omega⟩
   exact card_cyclicWords_up_down_le_of_neZero j
 
 /-- For `j ≥ 1`, the count bound `2 * m.choose (2 * j)` is at most
@@ -308,11 +308,11 @@ theorem cyclicWordWeight_le_pow_of_entry_le {e : ℝ} (he : 0 ≤ e)
       refine Finset.prod_congr rfl fun i _ => ?_
       by_cases h : w i = true ∧ w (cyclicSucc i) = false
       · have hmem : i ∈ cyclicDownSet w := by simp [cyclicDownSet, h]
-        rw [if_pos h, if_pos hmem]
+        rw [ite_eq_left h, ite_eq_left hmem]
       · have hmem : i ∉ cyclicDownSet w := by
           simp only [cyclicDownSet, mem_filter, mem_univ, true_and]
           exact h
-        rw [if_neg h, if_neg hmem]
+        rw [ite_eq_right h, ite_eq_right hmem]
     rw [hrewrite, Fintype.prod_ite_mem, Finset.prod_const]
     rfl
   exact hprod.trans_eq hcost
@@ -333,7 +333,7 @@ theorem cyclicNormalizedEntry_nonneg {e v : ℝ} (he : 0 ≤ e) (hve : e ≤ v) 
   intro a b
   cases a <;> cases b <;>
     simp [cyclicNormalizedEntry, div_nonneg (sub_nonneg.mpr hve) hK,
-      div_nonneg he hK, div_nonneg zero_le_one hK]
+      div_nonneg he hK]
 
 /-- Per-word bound for the normalized entries, with the entry bounds needed
 for `cyclicWordWeight_le_pow_of_entry_le`. -/
@@ -344,23 +344,21 @@ theorem cyclicNormalizedEntry_le {e v : ℝ} (he : 0 ≤ e) (hve : e ≤ v) :
   have hK1 : (1 : ℝ) ≤ max 1 v := le_max_left 1 v
   intro a b
   cases a <;> cases b
-  · simp only [cyclicNormalizedEntry, Bool.false_eq_true, if_true, if_false,
-      and_false, not_false_eq_true, if_false]
+  · simp only [cyclicNormalizedEntry, Bool.false_eq_true, ite_true]
     refine div_le_one_of_le₀ ?_ hKpos.le
     calc v - e ≤ v := by linarith
     _ ≤ max 1 v := le_max_right 1 v
-  · simp only [cyclicNormalizedEntry, Bool.false_eq_true, if_true, if_false,
-      and_false, not_false_eq_true, if_false]
+  · simp only [cyclicNormalizedEntry, Bool.false_eq_true, ite_true]
     refine div_le_one_of_le₀ ?_ hKpos.le
     calc v - e ≤ v := by linarith
     _ ≤ max 1 v := le_max_right 1 v
-  · simp only [cyclicNormalizedEntry, Bool.false_eq_true, if_false, Bool.true_eq_false,
-      if_true, true_and, if_true]
+  · simp only [cyclicNormalizedEntry, ite_false, Bool.true_eq_false,
+      ite_true, true_and, ite_true]
     calc e / max 1 v ≤ e / 1 :=
           div_le_div_of_nonneg_left he zero_lt_one hK1
     _ = e := div_one e
-  · simp only [cyclicNormalizedEntry, Bool.false_eq_true, if_false, Bool.true_eq_false,
-      if_false, and_false, not_false_eq_true, if_false]
+  · simp only [cyclicNormalizedEntry, ite_false, Bool.true_eq_false,
+      ite_false, and_false, ite_false]
     exact div_le_one_of_le₀ hK1 hKpos.le
 
 /-- A word under the normalized cyclic transfer entries has weight at most

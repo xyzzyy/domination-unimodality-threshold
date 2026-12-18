@@ -202,12 +202,11 @@ theorem coeff_int_rightPoly (mq b n k : ℕ) :
   intro r _
   have hC : ((-1 : ℤ[X]) ^ (mq - r) * (((mq.choose r : ℤ)) : ℤ[X]))
       = C (((-1) ^ (mq - r) * (mq.choose r : ℤ))) := by
-    simp [Polynomial.C_mul, Polynomial.C_pow, Polynomial.C_eq_intCast]
+    simp
   rw [show ((-1 : ℤ[X]) ^ (mq - r) * (((mq.choose r : ℤ)) : ℤ[X]) * (1 + X) ^ (b * r + n))
       = (C (((-1) ^ (mq - r) * (mq.choose r : ℤ)))) * (1 + X) ^ (b * r + n) from by rw [hC],
     coeff_C_mul, coeff_one_add_X_pow]
   unfold altRightTerm
-  push_cast
   ring
 
 theorem eval_rankPolynomial_nonempty_fin (b : ℕ) :
@@ -258,7 +257,7 @@ theorem generalPureCount_eq (m p q b C k : ℕ) (hmp : m * p ≤ k) (hk : k ≤ 
         = (b * (m * q) + C).choose (k - m * p) := by
       rw [show ((X : ℕ[X]) ^ (m * p) * (1 + X) ^ (b * (m * q))) * (1 + X) ^ C
           = (X : ℕ[X]) ^ (m * p) * (1 + X) ^ (b * (m * q) + C) by rw [pow_add]; ring]
-      rw [coeff_X_pow_mul', if_pos hmp, coeff_one_add_X_pow]
+      rw [coeff_X_pow_mul', ite_eq_left hmp, coeff_one_add_X_pow]
       simp
     rw [hleft, add_comm C (b * (m * q))]
   · rw [show ((rankPolynomial (fun s : Finset (Fin b) => s.Nonempty)) ^ (m * q))
@@ -313,7 +312,7 @@ theorem eval_leftSelectionState_false_aux (p : ℕ) :
   rw [rankPolynomial_full, rankPolynomial_all, Fintype.card_fin] at parts
   have hpos : 0 < 2 ^ p := by positivity
   have hev := congrArg (Polynomial.eval 1) parts
-  simp only [eval_add, eval_pow, eval_X, eval_one, one_pow, one_mul,
+  simp only [eval_add, eval_pow, eval_X, eval_one, one_pow,
     show (1 : ℕ) + 1 = 2 from rfl] at hev
   omega
 
@@ -330,13 +329,13 @@ theorem eval_cyclicTotalBundlePolynomial_general (b : ℕ) (a c : Bool) :
   classical
   unfold cyclicTotalBundlePolynomial
   by_cases h : a = true ∧ c = true
-  · rw [if_pos h]
+  · rw [ite_eq_left h]
     have hrep : rankPolynomial (fun s : Finset (Fin b) => s.Nonempty ∨ (a = true ∧ c = true))
         = rankPolynomial (fun _ : Finset (Fin b) => True) :=
       rankPolynomial_congr _ _ (fun s => by simp [h])
     rw [hrep, rankPolynomial_all, Fintype.card_fin]
     simp
-  · rw [if_neg h]
+  · rw [ite_eq_right h]
     have hrep : rankPolynomial (fun s : Finset (Fin b) => s.Nonempty ∨ (a = true ∧ c = true))
         = rankPolynomial (fun s : Finset (Fin b) => s.Nonempty) :=
       rankPolynomial_congr _ _ (fun s => by simp [h])

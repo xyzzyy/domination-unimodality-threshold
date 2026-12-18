@@ -209,14 +209,14 @@ theorem softChoices_weight_eq_countVector (hwidth : ∀ v, 0 < expanderWidths m 
     by_cases hsupp : ∀ v, 0 < (u v).val ↔ v ∈ X
     · have hst : softStatusOf ch = X := (hstatus_iff ch).mpr (fun v => by
         rw [hcounts v]; exact hsupp v)
-      rw [if_pos hst, if_pos hsupp, hpen, hF]
+      rw [ite_eq_left hst, ite_eq_left hsupp, hpen, hF]
     · have hst : softStatusOf ch ≠ X := by
         intro h
         apply hsupp
         intro v
         rw [← hcounts v]
         exact (hstatus_iff ch).mp h v
-      rw [if_neg hst, if_neg hsupp]
+      rw [ite_eq_right hst, ite_eq_right hsupp]
   have hN : ∀ v, (((2:ℕ)^(expanderWidths m a b v)-1 : ℕ) : ℝ) =
       (2:ℝ)^(expanderWidths m a b v) - 1 := by
     intro v
@@ -268,10 +268,10 @@ theorem softChoices_weight_eq_countVector (hwidth : ∀ v, 0 < expanderWidths m 
       apply sum_congr rfl
       intro u _
       by_cases hsupp : ∀ v, 0 < (u v).val ↔ v ∈ X
-      · rw [if_pos hsupp, hfiberR u]
+      · rw [ite_eq_left hsupp, hfiberR u]
         unfold countVectorSupportWeight countVectorWeight
         dsimp only
-        rw [if_pos hsupp]
+        rw [ite_eq_left hsupp]
         simp only [bundleOdds, hN]
         have hprod2 : (∏ v, ((2:ℝ)^(expanderWidths m a b v) - 1)^(expanderBundleNumbers q r v)) *
             (∏ v, ((expanderBundleNumbers q r v).choose ((u v).val) : ℝ) *
@@ -285,10 +285,10 @@ theorem softChoices_weight_eq_countVector (hwidth : ∀ v, 0 < expanderWidths m 
           ring
         rw [← hprod2]
         ring
-      · rw [if_neg hsupp, zero_mul]
+      · rw [ite_eq_right hsupp, zero_mul]
         unfold countVectorSupportWeight
         dsimp only
-        rw [if_neg hsupp]
+        rw [ite_eq_right hsupp]
         simp
 
 /-- Factor a coupled sum whose summand splits over choices and extras. -/
@@ -325,7 +325,7 @@ theorem softWeightX_and_split {Xtra : Type*} [DecidableEq Xtra]
         (if x.2.2.2 ∈ goodExtra then 1 else 0) := by
   unfold softWeightX
   by_cases hs : softStatusOf x.1 = X <;> by_cases hg : x.2.2.2 ∈ goodExtra <;>
-    simp [hs, hg, mul_assoc]
+    simp [hs, hg]
 
 theorem sum_goodExtra_indicator {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra]
     (goodExtra : Finset (Finset Xtra)) :
@@ -365,18 +365,18 @@ theorem softChoiceOfStatus_status (hwidth : ∀ v, 0 < expanderWidths m a b v)
       if v ∈ X then expanderBundleNumbers q r v else 0 := by
     unfold softEmptyCounts blockEmptyCounts emptyBundleIndices
     by_cases hv : v ∈ X
-    · rw [if_pos hv]
+    · rw [ite_eq_left hv]
       have hfil : univ.filter (fun j => softChoiceOfStatus (q:=q) (r:=r) hwidth X v j = ∅) =
           univ := by
         ext j
         simp [softChoiceOfStatus, hv]
       rw [hfil]
       simp
-    · rw [if_neg hv]
+    · rw [ite_eq_right hv]
       have hfil : univ.filter (fun j => softChoiceOfStatus (q:=q) (r:=r) hwidth X v j = ∅) =
           ∅ := by
         ext j
-        simp only [mem_filter, mem_univ, true_and, softChoiceOfStatus, if_neg hv, notMem_empty,
+        simp only [mem_filter, mem_univ, true_and, softChoiceOfStatus, ite_eq_right hv, notMem_empty,
           iff_false]
         exact Finset.singleton_ne_empty _
       rw [hfil]
@@ -392,12 +392,12 @@ theorem softWeightX_sum_pos {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra]
     0 < ∑ x : SoftCoupled m a b q r E Xtra, softWeightX (E:=E) X goodExtra x := by
   classical
   rw [softWeightX_sum]
-  haveI : Nonempty (SoftFill m a b q r) :=
+  have : Nonempty (SoftFill m a b q r) :=
     ⟨fun v j => ⟨{⟨0, hwidth v⟩}, singleton_nonempty _⟩⟩
   have hterm : 0 < (1/2 : ℝ)^((softForcedSet E
       (softChoiceOfStatus (q:=q) (r:=r) hwidth X)).card) *
       (if softStatusOf (softChoiceOfStatus (q:=q) (r:=r) hwidth X) = X then 1 else 0) := by
-    rw [softChoiceOfStatus_status hwidth hqpos X, if_pos rfl]
+    rw [softChoiceOfStatus_status hwidth hqpos X, ite_eq_left rfl]
     positivity
   have hsumpos : 0 < ∑ ch : BlockBundlePick (expanderBundleNumbers q r)
       (expanderWidths m a b), (1/2 : ℝ)^((softForcedSet E ch).card) *
@@ -407,7 +407,7 @@ theorem softWeightX_sum_pos {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra]
       (f := fun ch : BlockBundlePick (expanderBundleNumbers q r) (expanderWidths m a b) =>
         (1/2 : ℝ)^((softForcedSet E ch).card) * (if softStatusOf ch = X then 1 else 0))
       (fun ch _ => ?_) (mem_univ _))
-    by_cases hs : softStatusOf ch = X <;> simp [hs, pow_pos (by norm_num : (0:ℝ) < 1/2)]
+    by_cases hs : softStatusOf ch = X <;> simp [hs]
   have hgoodcard : (0:ℝ) < goodExtra.card := by exact_mod_cast card_pos.mpr hgood
   exact mul_pos (mul_pos (mul_pos hsumpos hgoodcard) (by positivity))
     (by exact_mod_cast Fintype.card_pos)
@@ -741,7 +741,7 @@ theorem softWeightX_clause_le {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra]
       rw [softWeightX_and_split]
       dsimp only
       by_cases hs : softStatusOf ch = X <;> by_cases hg : ex' ∈ goodExtra <;>
-        simp only [hs, hg, ite_true, ite_false, mul_one, one_mul, mul_zero, zero_mul] <;> rfl
+        simp only [hs, hg, ite_true, ite_false, mul_one, mul_zero, zero_mul]; rfl
     calc
       _ = ∑ g' : SoftFill m a b q r, ∑ ex' : Finset Xtra,
             ((1/2 : ℝ)^((softForcedSet E ch).card) * (if softStatusOf ch = X then 1 else 0) *
@@ -845,7 +845,7 @@ theorem softWeightX_clause_le {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra]
             simp [hz]
         · unfold countVectorSupportWeight
           dsimp only
-          rw [if_neg hsupp]
+          rw [ite_eq_right hsupp]
           simp
       rw [hzero]
       exact mul_nonneg (by norm_num) (sum_nonneg (fun u _ =>
@@ -905,35 +905,35 @@ theorem softPointwise {Xtra : Type*} [DecidableEq Xtra] {d : ℕ}
       (if v ∈ B then (softEmptyCounts ch v : ℝ) * (d:ℝ) else 0) := by
     intro v
     by_cases hvB : v ∈ B
-    · rw [if_pos hvB]
+    · rw [ite_eq_left hvB]
       calc
         _ ≤ ∑ j, (if ch v j = ∅ then (d:ℝ) else 0) := by
           apply sum_le_sum
           intro j _
           by_cases hj : ch v j = ∅
-          · rw [if_pos hj]
+          · rw [ite_eq_left hj]
             have hfill : softFilled B ch g v j = (g v j).1 := by
               unfold softFilled
-              rw [if_pos ⟨hvB, hj⟩]
+              rw [ite_eq_left ⟨hvB, hj⟩]
             rw [hfill]
             have hcard0 : ((ch v j).card : ℝ) = 0 := by rw [hj]; simp
             rw [hcard0, zero_sub, abs_neg, abs_of_nonneg (Nat.cast_nonneg _)]
             have hle : (g v j).1.card ≤ expanderWidths m a b v := by
               simpa using card_le_univ (g v j).1
             exact_mod_cast le_trans hle (hwidth_d v)
-          · rw [if_neg hj]
+          · rw [ite_eq_right hj]
             have hfill : softFilled B ch g v j = ch v j := by
               unfold softFilled
-              rw [if_neg (fun h => hj h.2)]
+              rw [ite_eq_right (fun h => hj h.2)]
             rw [hfill]
             simp
         _ = (softEmptyCounts ch v : ℝ) * (d:ℝ) := by
           rw [← Finset.sum_filter, sum_const, nsmul_eq_mul]
           rfl
-    · rw [if_neg hvB]
+    · rw [ite_eq_right hvB]
       have hfill : ∀ j, softFilled B ch g v j = ch v j := fun j => by
         unfold softFilled
-        rw [if_neg (fun h => hvB h.1)]
+        rw [ite_eq_right (fun h => hvB h.1)]
       simp [hfill]
   have hvar : |(softVarSizeℕ ch : ℝ) - (softVarSizeℕ (softFilled B ch g) : ℝ)| ≤
       (d:ℝ) * (∑ v ∈ B, (softEmptyCounts ch v : ℝ)) := by
@@ -1082,7 +1082,7 @@ theorem softWeightX_change_le {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra] {
         apply hx
         have hW0 : softWeightX (E:=E) X goodExtra x = 0 := by
           unfold softWeightX
-          rw [if_neg (fun h => hs h.1)]
+          rw [ite_eq_right (fun h => hs h.1)]
           simp
         rw [hW0]
         simp

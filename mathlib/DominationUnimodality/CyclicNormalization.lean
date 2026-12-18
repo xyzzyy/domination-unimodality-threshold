@@ -248,7 +248,7 @@ theorem trace_cyclicNormalizedMatrix_pow_eq_sum (p q b n : ℕ) :
       = ∑ w : Fin (n + 1) → Bool,
           cyclicWordWeight (cyclicNormalizedEntry ((1 - 1 / 2 ^ b) ^ q)
             ((2 : ℝ) ^ p * (1 - 1 / 2 ^ b) ^ q)) w := by
-  haveI : NeZero (n + 1) := ⟨Nat.succ_ne_zero n⟩
+  have : NeZero (n + 1) := ⟨Nat.succ_ne_zero n⟩
   rw [matrix_trace_pow_succ_eq_cycle_sum]
   refine Finset.sum_congr rfl fun w _ => ?_
   unfold cyclicWordWeight
@@ -292,7 +292,7 @@ theorem filter_not_cyclicMixed_cyclicNorm (n : ℕ) :
     univ.filter (fun w : Fin (n + 1) → Bool => ¬ cyclicMixed w)
       = {(fun _ => false), (fun _ => true)} := by
   classical
-  haveI : NeZero (n + 1) := ⟨Nat.succ_ne_zero n⟩
+  have : NeZero (n + 1) := ⟨Nat.succ_ne_zero n⟩
   ext w
   simp only [mem_filter, mem_univ, true_and, mem_insert, mem_singleton]
   constructor
@@ -435,7 +435,7 @@ theorem sum_cyclicWordWeight_pureRightEntry_cyclicNorm (p q b m : ℕ) :
     rw [cyclicPureRightEntry, hK_def]
   have hsumbool : (∑ a : Bool, (if a = false then (v - e) / K else e / K)) = v / K := by
     rw [Fintype.sum_bool]
-    simp only [Bool.false_eq_true, if_true, Bool.true_eq_false, if_false]
+    simp only [ite_true, Bool.true_eq_false, ite_false]
     rw [← add_div]
     congr 1
     ring
@@ -564,7 +564,7 @@ def cyclicWordOfTransitionSet {m : ℕ} (T : Finset (Fin m)) (b : Bool) (i : Fin
 private theorem card_filter_val_eq_self_cyclicNorm {m : ℕ} (T : Finset (Fin m)) (i : Fin m) :
     (T.filter fun t => t.val = i.val).card = if i ∈ T then 1 else 0 := by
   by_cases hi : i ∈ T
-  · rw [if_pos hi]
+  · rw [ite_eq_left hi]
     have hset : T.filter (fun t => t.val = i.val) = {i} := by
       ext t
       simp only [mem_filter, mem_singleton, Fin.ext_iff]
@@ -577,7 +577,7 @@ private theorem card_filter_val_eq_self_cyclicNorm {m : ℕ} (T : Finset (Fin m)
         exact ⟨hi, rfl⟩
     rw [hset]
     simp
-  · rw [if_neg hi]
+  · rw [ite_eq_right hi]
     have hset : T.filter (fun t => t.val = i.val) = ∅ := by
       ext t
       simp only [mem_filter, Finset.notMem_empty, iff_false]
@@ -657,7 +657,7 @@ theorem cyclicWordOfTransitionSet_ne_iff_cyclicNorm {m : ℕ} (T : Finset (Fin m
     cases b <;> simp
   by_cases hlast : i.val + 1 = m
   · have hlt := i.isLt
-    haveI : NeZero m := ⟨by omega⟩
+    have : NeZero m := ⟨by omega⟩
     have h0 : (0 : Fin m).val = 0 := by simp
     have hsucc : cyclicSucc i = 0 := by
       apply Fin.ext
@@ -671,7 +671,7 @@ theorem cyclicWordOfTransitionSet_ne_iff_cyclicNorm {m : ℕ} (T : Finset (Fin m
     rw [ne_eq, decide_eq_decide]
     by_cases hi : i ∈ T
     · simp only [hi, ite_true] at htot ⊢
-      rcases hb01 with hb | hb <;> rw [hb] <;> simp only [iff_true, iff_false, not_not] <;> omega
+      rcases hb01 with hb | hb <;> rw [hb] <;> simp only [iff_true] <;> omega
     · simp only [hi, ite_false] at htot ⊢
       rcases hb01 with hb | hb <;> rw [hb] <;> simp only [iff_true, iff_false, not_not] <;> omega
   · have hlt : i.val + 1 < m := by
@@ -685,9 +685,9 @@ theorem cyclicWordOfTransitionSet_ne_iff_cyclicNorm {m : ℕ} (T : Finset (Fin m
     rw [ne_eq, decide_eq_decide]
     by_cases hi : i ∈ T
     · simp only [hi, ite_true] at hcount ⊢
-      rcases hb01 with hb | hb <;> rw [hb] <;> simp only [iff_true, iff_false, not_not] <;> omega
+      rcases hb01 with hb | hb <;> rw [hb] <;> simp only [iff_true] <;> omega
     · simp only [hi, ite_false] at hcount ⊢
-      rcases hb01 with hb | hb <;> rw [hb] <;> simp only [iff_true, iff_false, not_not] <;> omega
+      rcases hb01 with hb | hb <;> rw [hb] <;> simp only [iff_false, not_not] <;> omega
 
 theorem cyclicTransitionSet_wordOf_cyclicNorm {m : ℕ} (T : Finset (Fin m)) (b : Bool)
     (j : ℕ) (hcard : T.card = 2 * j) :

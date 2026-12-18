@@ -64,7 +64,7 @@ theorem card_filter_union_eq {C : Type*} [Fintype C] [DecidableEq C] (F₀ T : F
       if F₀ ⊆ T then (2:ℝ)^(F₀.card) else 0 := by
   classical
   by_cases hsub : F₀ ⊆ T
-  · rw [if_pos hsub]
+  · rw [ite_eq_left hsub]
     have hset : Finset.univ.filter (fun G : Finset C => G ∪ F₀ = T) =
         F₀.powerset.image (fun G₀ => (T \ F₀) ∪ G₀) := by
       ext G
@@ -108,7 +108,7 @@ theorem card_filter_union_eq {C : Type*} [Fintype C] [DecidableEq C] (F₀ T : F
       simp only [Finset.union_inter_distrib_right, hempty, Finset.empty_union,
         Finset.inter_eq_left.mpr hG₀', Finset.inter_eq_left.mpr hG₁'] at h2
       exact h2
-  · rw [if_neg hsub]
+  · rw [ite_eq_right hsub]
     have hempty : Finset.univ.filter (fun G : Finset C => G ∪ F₀ = T) = ∅ := by
       apply Finset.eq_empty_iff_forall_notMem.mpr
       intro G hG
@@ -174,7 +174,7 @@ theorem softWeightX_fiber_split (X : Finset (Fin m ⊕ Fin m))
     by_cases hF : splitPointMap x = s
     · obtain ⟨h1, h2, h3⟩ := (hiff x).mp hF
       simp [hF, h1, h2, h3]
-    · simp only [hF, if_false]
+    · simp only [hF, ite_false]
       by_cases h1 : x.1 = chs
       · by_cases h2 : x.2.2.2 = s.toLeft.toRight
         · by_cases h3 : x.2.1 ∪ softForcedSet E chs = s.toRight
@@ -221,24 +221,24 @@ theorem softWeightX_fiber_split (X : Finset (Fin m ⊕ Fin m))
     rw [hchs, Equiv.symm_apply_apply]
   by_cases href : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s
   · by_cases hstatus : splitStatusOf s = X
-    · rw [if_pos (show ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+    · rw [ite_eq_left (show ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
           splitStatusOf s = X from ⟨href, hstatus⟩),
-        if_pos (show softForcedSet E chs ⊆ s.toRight from hsub_iff.mpr href)]
+        ite_eq_left (show softForcedSet E chs ⊆ s.toRight from hsub_iff.mpr href)]
       have hstat : softStatusOf chs = X := hstatus
       unfold softWp
-      rw [if_pos hstat]
+      rw [ite_eq_left hstat]
       simp only [mul_one, ← mul_pow]
       have h12 : ((1/2 : ℝ) * 2) = 1 := by norm_num
       rw [h12, one_pow, one_mul]
-    · rw [if_neg (show ¬ (ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+    · rw [ite_eq_right (show ¬ (ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
           splitStatusOf s = X) from fun h => hstatus h.2)]
       have hstat : softStatusOf chs ≠ X := hstatus
       unfold softWp
-      rw [if_neg hstat]
+      rw [ite_eq_right hstat]
       simp
-  · rw [if_neg (show ¬ (ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+  · rw [ite_eq_right (show ¬ (ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
         splitStatusOf s = X) from fun h => href h.1),
-      if_neg (show ¬ softForcedSet E chs ⊆ s.toRight from fun h => href (hsub_iff.mp h))]
+      ite_eq_right (show ¬ softForcedSet E chs ⊆ s.toRight from fun h => href (hsub_iff.mp h))]
     simp
 
 variable {A : Type*} [Fintype A] [DecidableEq A]
@@ -296,7 +296,7 @@ theorem softSSize_eq_card_anchorPointMap (x : SoftCoupled m a b q r E (P ⊕ A))
 
 theorem card_softFill_pos (hw : ∀ v, 0 < expanderWidths m a b v) :
     0 < Fintype.card (SoftFill m a b q r) :=
-  Fintype.card_pos_iff.mpr ⟨fun v j =>
+  Fintype.card_pos_iff.mpr ⟨fun v _ =>
     ⟨Finset.univ, ⟨⟨0, hw v⟩, Finset.mem_univ _⟩⟩⟩
 
 theorem splitRefFinset_univ :
@@ -384,7 +384,7 @@ theorem softWeightX_sum_splitRefFinset (ℱ : Finset (Finset (Fin m ⊕ Fin m)))
     intro s
     by_cases href : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s
     · by_cases hstat : splitStatusOf s ∈ ℱ
-      · rw [if_pos ⟨href, hstat⟩]
+      · rw [ite_eq_left ⟨href, hstat⟩]
         have hterm : ∀ X ∈ ℱ,
             (if (ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
                 splitStatusOf s = X)
@@ -392,16 +392,16 @@ theorem softWeightX_sum_splitRefFinset (ℱ : Finset (Finset (Fin m ⊕ Fin m)))
             (if splitStatusOf s = X then (Fintype.card (SoftFill m a b q r) : ℝ) else 0) := by
           intro X _
           by_cases hX : splitStatusOf s = X <;> simp [href, hX]
-        rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq, if_pos hstat]
-      · rw [if_neg (fun h => hstat h.2)]
+        rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq, ite_eq_left hstat]
+      · rw [ite_eq_right (fun h => hstat h.2)]
         apply Finset.sum_eq_zero
         intro X hX
-        exact if_neg (fun h : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+        exact ite_eq_right (fun h : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
           splitStatusOf s = X => hstat (h.2.symm ▸ hX))
-    · rw [if_neg (fun h => href h.1)]
+    · rw [ite_eq_right (fun h => href h.1)]
       apply Finset.sum_eq_zero
       intro X _
-      exact if_neg (fun h => href h.1)
+      exact ite_eq_right (fun h => href h.1)
   rw [Finset.sum_congr rfl (fun s _ => hinner s), splitRefFinset, ← Finset.sum_filter,
     Finset.sum_const, nsmul_eq_mul]
   exact mul_comm _ _
@@ -426,10 +426,10 @@ theorem expanderSoftFamilyMass_eq_sum (ℱ : Finset (Finset (Fin m ⊕ Fin m))) 
   refine Fintype.sum_equiv expanderBundleChoices _ _ (fun p => ?_)
   by_cases hc : (leftBadBlocks p).disjSum (rightBadBlocks p) ∈ ℱ
   · have hc2 : softStatusOf (expanderBundleChoices p) ∈ ℱ := (hstat p).symm ▸ hc
-    rw [if_pos hc, if_pos hc2, hforced p, Real.rpow_natCast]
+    rw [ite_eq_left hc, ite_eq_left hc2, hforced p, Real.rpow_natCast]
   · have hc2 : softStatusOf (expanderBundleChoices p) ∉ ℱ :=
       fun h => hc (hstat p ▸ h)
-    rw [if_neg hc, if_neg hc2]
+    rw [ite_eq_right hc, ite_eq_right hc2]
 
 theorem sum_softWeightX_eq (ℱ : Finset (Finset (Fin m ⊕ Fin m)))
     {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra] (goodExtra : Finset (Finset Xtra)) :
@@ -451,14 +451,14 @@ theorem sum_softWeightX_eq (ℱ : Finset (Finset (Fin m ⊕ Fin m)))
           (1/2:ℝ)^((softForcedSet E ch).card) *
             (if softStatusOf ch = X then (1:ℝ) else 0) = 0 := by
         intro X _ hne
-        rw [if_neg (fun h : softStatusOf ch = X => hne h.symm), mul_zero]
+        rw [ite_eq_right (fun h : softStatusOf ch = X => hne h.symm), mul_zero]
       rw [Finset.sum_eq_single (softStatusOf ch) h0 (fun h => absurd hst h)]
       simp [hst]
     · have h0 : (∑ X ∈ ℱ, (1/2:ℝ)^((softForcedSet E ch).card) *
           (if softStatusOf ch = X then (1:ℝ) else 0)) = 0 := by
         apply Finset.sum_eq_zero
         intro X hX
-        rw [if_neg (fun h : softStatusOf ch = X => hst (h.symm ▸ hX)), mul_zero]
+        rw [ite_eq_right (fun h : softStatusOf ch = X => hst (h.symm ▸ hX)), mul_zero]
       rw [h0]
       simp [hst]
   have hX : ∀ X : Finset (Fin m ⊕ Fin m),
@@ -604,7 +604,7 @@ theorem softWeightX_fiber_anchor (X : Finset (Fin m ⊕ Fin m))
     by_cases hF : anchorPointMap x = s
     · obtain ⟨h1, h2, h3, h4⟩ := (hiff x).mp hF
       simp [hF, h1, h2, h3, h4]
-    · simp only [hF, if_false]
+    · simp only [hF, ite_false]
       by_cases h1 : x.1 = chs
       · by_cases h2 : x.2.2.2.toLeft = s.toLeft.toRight
         · by_cases h3 : x.2.2.2.toRight = s.toRight.toRight
@@ -649,7 +649,7 @@ theorem softWeightX_fiber_anchor (X : Finset (Fin m ⊕ Fin m))
         else 0)) =
       if s.toRight.toRight.Nonempty then (1:ℝ) else 0 := by
     by_cases hR : s.toRight.toRight.Nonempty
-    · rw [if_pos hR]
+    · rw [ite_eq_left hR]
       have he0L : ((s.toLeft.toRight).disjSum s.toRight.toRight).toLeft = s.toLeft.toRight :=
         Finset.toLeft_disjSum
       have he0R : ((s.toLeft.toRight).disjSum s.toRight.toRight).toRight = s.toRight.toRight :=
@@ -665,24 +665,24 @@ theorem softWeightX_fiber_anchor (X : Finset (Fin m ⊕ Fin m))
             else 0) = 0 := by
         intro b _ hbne
         by_cases hbG : b ∈ anchorGoodExtra
-        · rw [if_pos hbG, if_neg (fun h => hbne (by
+        · rw [ite_eq_left hbG, ite_eq_right (fun h => hbne (by
             calc b = b.toLeft.disjSum b.toRight := Finset.toLeft_disjSum_toRight.symm
               _ = (s.toLeft.toRight).disjSum s.toRight.toRight := by rw [h.1, h.2]))]
-        · rw [if_neg hbG]
-      rw [Finset.sum_eq_single_of_mem _ (Finset.mem_univ _) h0, if_pos he0mem,
-        if_pos ⟨he0L, he0R⟩]
-    · rw [if_neg hR]
+        · rw [ite_eq_right hbG]
+      rw [Finset.sum_eq_single_of_mem _ (Finset.mem_univ _) h0, ite_eq_left he0mem,
+        ite_eq_left ⟨he0L, he0R⟩]
+    · rw [ite_eq_right hR]
       apply Finset.sum_eq_zero
       intro e _
       by_cases he : e ∈ anchorGoodExtra
-      · rw [if_pos he]
+      · rw [ite_eq_left he]
         have he2 : e.toRight.Nonempty := by
           unfold anchorGoodExtra at he
           exact (Finset.mem_filter.mp he).2
         by_cases hc : e.toLeft = s.toLeft.toRight ∧ e.toRight = s.toRight.toRight
         · exact absurd (hc.2 ▸ he2) hR
-        · rw [if_neg hc]
-      · rw [if_neg he]
+        · rw [ite_eq_right hc]
+      · rw [ite_eq_right he]
   rw [hA, hC, hD, hB]
   have hsub_iff : (softForcedSet E chs ⊆ s.toRight.toLeft ∧ s.toRight.toRight.Nonempty) ↔
       ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s := by
@@ -691,28 +691,28 @@ theorem softWeightX_fiber_anchor (X : Finset (Fin m ⊕ Fin m))
   by_cases href : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s
   · by_cases hstatus : anchorStatusOf s = X
     · obtain ⟨hsub, hne⟩ := hsub_iff.mpr href
-      rw [if_pos (show ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+      rw [ite_eq_left (show ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
             anchorStatusOf s = X from ⟨href, hstatus⟩),
-          if_pos hsub, if_pos hne]
+          ite_eq_left hsub, ite_eq_left hne]
       have hstat : softStatusOf chs = X := hstatus
       unfold softWp
-      rw [if_pos hstat]
+      rw [ite_eq_left hstat]
       simp only [mul_one, ← mul_pow]
       have h12 : ((1/2 : ℝ) * 2) = 1 := by norm_num
       rw [h12, one_pow, one_mul]
-    · rw [if_neg (show ¬ (ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+    · rw [ite_eq_right (show ¬ (ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
             anchorStatusOf s = X) from fun h => hstatus h.2)]
       have hstat : softStatusOf chs ≠ X := hstatus
       unfold softWp
-      rw [if_neg hstat]
+      rw [ite_eq_right hstat]
       simp
-  · rw [if_neg (show ¬ (ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+  · rw [ite_eq_right (show ¬ (ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
           anchorStatusOf s = X) from fun h => href h.1)]
     by_cases hsub : softForcedSet E chs ⊆ s.toRight.toLeft
     · have hne : ¬ s.toRight.toRight.Nonempty := fun hn => href (hsub_iff.mp ⟨hsub, hn⟩)
-      rw [if_neg hne]
+      rw [ite_eq_right hne]
       simp
-    · rw [if_neg hsub]
+    · rw [ite_eq_right hsub]
       simp
 
 theorem softWeightX_sum_anchorRefFinset (ℱ : Finset (Finset (Fin m ⊕ Fin m))) :
@@ -751,7 +751,7 @@ theorem softWeightX_sum_anchorRefFinset (ℱ : Finset (Finset (Fin m ⊕ Fin m))
     intro s
     by_cases href : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s
     · by_cases hstat : anchorStatusOf s ∈ ℱ
-      · rw [if_pos ⟨href, hstat⟩]
+      · rw [ite_eq_left ⟨href, hstat⟩]
         have hterm : ∀ X ∈ ℱ,
             (if (ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
                 anchorStatusOf s = X)
@@ -759,16 +759,16 @@ theorem softWeightX_sum_anchorRefFinset (ℱ : Finset (Finset (Fin m ⊕ Fin m))
             (if anchorStatusOf s = X then (Fintype.card (SoftFill m a b q r) : ℝ) else 0) := by
           intro X _
           by_cases hX : anchorStatusOf s = X <;> simp [href, hX]
-        rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq, if_pos hstat]
-      · rw [if_neg (fun h => hstat h.2)]
+        rw [Finset.sum_congr rfl hterm, Finset.sum_ite_eq, ite_eq_left hstat]
+      · rw [ite_eq_right (fun h => hstat h.2)]
         apply Finset.sum_eq_zero
         intro X hX
-        exact if_neg (fun h : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+        exact ite_eq_right (fun h : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
           anchorStatusOf s = X => hstat (h.2.symm ▸ hX))
-    · rw [if_neg (fun h => href h.1)]
+    · rw [ite_eq_right (fun h => href h.1)]
       apply Finset.sum_eq_zero
       intro X _
-      exact if_neg (fun h => href h.1)
+      exact ite_eq_right (fun h => href h.1)
   rw [Finset.sum_congr rfl (fun s _ => hinner s), anchorRefFinset, ← Finset.sum_filter,
     Finset.sum_const, nsmul_eq_mul]
   exact mul_comm _ _
@@ -865,7 +865,7 @@ theorem windowWeightX_sum_split {Δ mean : ℝ} (X : Finset (Fin m ⊕ Fin m)) :
         then Finset.univ.filter (fun x : SoftCoupled m a b q r E P => splitPointMap x = s)
         else ∅ := by
     by_cases hcond : |(s.card : ℝ) - mean| ≤ Δ / 16
-    · rw [if_pos hcond]
+    · rw [ite_eq_left hcond]
       ext x
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       constructor
@@ -875,7 +875,7 @@ theorem windowWeightX_sum_split {Δ mean : ℝ} (X : Finset (Fin m ⊕ Fin m)) :
         refine ⟨?_, hmap⟩
         rw [softSSize_eq_card_splitPointMap, hmap]
         exact hcond
-    · rw [if_neg hcond]
+    · rw [ite_eq_right hcond]
       apply Finset.eq_empty_iff_forall_notMem.mpr
       intro x hx
       rw [Finset.mem_filter, Finset.mem_filter] at hx
@@ -886,13 +886,13 @@ theorem windowWeightX_sum_split {Δ mean : ℝ} (X : Finset (Fin m ⊕ Fin m)) :
   by_cases href : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
       splitStatusOf s = X <;>
     by_cases hcond : |(s.card : ℝ) - mean| ≤ Δ / 16
-  · rw [if_pos hcond, if_pos ⟨href.1, href.2, hcond⟩]
-    exact (softWeightX_fiber_split X s).trans (if_pos href)
-  · rw [if_neg hcond, if_neg (fun h => hcond h.2.2)]
+  · rw [ite_eq_left hcond, ite_eq_left ⟨href.1, href.2, hcond⟩]
+    exact (softWeightX_fiber_split X s).trans (ite_eq_left href)
+  · rw [ite_eq_right hcond, ite_eq_right (fun h => hcond h.2.2)]
     simp
-  · rw [if_pos hcond, if_neg (fun h => href ⟨h.1, h.2.1⟩)]
-    exact (softWeightX_fiber_split X s).trans (if_neg href)
-  · rw [if_neg hcond, if_neg (fun h => hcond h.2.2)]
+  · rw [ite_eq_left hcond, ite_eq_right (fun h => href ⟨h.1, h.2.1⟩)]
+    exact (softWeightX_fiber_split X s).trans (ite_eq_right href)
+  · rw [ite_eq_right hcond, ite_eq_right (fun h => hcond h.2.2)]
     simp
 
 theorem splitRefFinset_window_le {D M : ℕ} {center gap Δ : ℝ}
@@ -964,7 +964,7 @@ theorem splitRefFinset_window_le {D M : ℕ} {center gap Δ : ℝ}
       · by_cases hstat : splitStatusOf s ∈ ℱ
         · by_cases hcond : |(s.card : ℝ) - softYMean (a:=a) (b:=b) (q:=q) (r:=r) (E:=E)
               (Finset.univ : Finset (Finset P)) (splitStatusOf s)| ≤ Δ / 16
-          · rw [if_pos ⟨href, hstat, hcond⟩]
+          · rw [ite_eq_left ⟨href, hstat, hcond⟩]
             have h0 : ∀ X ∈ ℱ, X ≠ splitStatusOf s →
                 (if (ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
                     splitStatusOf s = X ∧
@@ -972,29 +972,29 @@ theorem splitRefFinset_window_le {D M : ℕ} {center gap Δ : ℝ}
                       (Finset.univ : Finset (Finset P)) X| ≤ Δ / 16)
                   then (Fintype.card (SoftFill m a b q r) : ℝ) else 0) = 0 := by
               intro X _ hne
-              exact if_neg (fun h => hne h.2.1.symm)
+              exact ite_eq_right (fun h => hne h.2.1.symm)
             rw [Finset.sum_eq_single_of_mem _ hstat h0,
-              if_pos ⟨href, rfl, hcond⟩]
-          · rw [if_neg (fun h => hcond h.2.2)]
+              ite_eq_left ⟨href, rfl, hcond⟩]
+          · rw [ite_eq_right (fun h => hcond h.2.2)]
             apply Finset.sum_eq_zero
             intro X hX
-            exact if_neg (fun h : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+            exact ite_eq_right (fun h : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
               splitStatusOf s = X ∧
               |(s.card : ℝ) - softYMean (a:=a) (b:=b) (q:=q) (r:=r) (E:=E)
                 (Finset.univ : Finset (Finset P)) X| ≤ Δ / 16 =>
               hcond (h.2.1.symm ▸ h.2.2))
-        · rw [if_neg (fun h => hstat h.2.1)]
+        · rw [ite_eq_right (fun h => hstat h.2.1)]
           apply Finset.sum_eq_zero
           intro X hX
-          exact if_neg (fun h : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+          exact ite_eq_right (fun h : ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
             splitStatusOf s = X ∧
             |(s.card : ℝ) - softYMean (a:=a) (b:=b) (q:=q) (r:=r) (E:=E)
               (Finset.univ : Finset (Finset P)) X| ≤ Δ / 16 =>
             hstat (h.2.1.symm ▸ hX))
-      · rw [if_neg (fun h => href h.1)]
+      · rw [ite_eq_right (fun h => href h.1)]
         apply Finset.sum_eq_zero
         intro X _
-        exact if_neg (fun h => href h.1)
+        exact ite_eq_right (fun h => href h.1)
     rw [Finset.sum_congr rfl (fun s _ => hinner s)]
     have hfilterEq : Finset.univ.filter
           (fun s : Finset ((ExpanderVariables m a b q r ⊕ P) ⊕ ExpanderClauses E q r 48) =>
@@ -1104,7 +1104,7 @@ theorem windowWeightX_sum_anchor {Δ mean : ℝ} (X : Finset (Fin m ⊕ Fin m)) 
         then Finset.univ.filter (fun x : SoftCoupled m a b q r E (P ⊕ A) => anchorPointMap x = s)
         else ∅ := by
     by_cases hcond : |(s.card : ℝ) - mean| ≤ Δ / 16
-    · rw [if_pos hcond]
+    · rw [ite_eq_left hcond]
       ext x
       simp only [Finset.mem_filter, Finset.mem_univ, true_and]
       constructor
@@ -1114,7 +1114,7 @@ theorem windowWeightX_sum_anchor {Δ mean : ℝ} (X : Finset (Fin m ⊕ Fin m)) 
         refine ⟨?_, hmap⟩
         rw [softSSize_eq_card_anchorPointMap, hmap]
         exact hcond
-    · rw [if_neg hcond]
+    · rw [ite_eq_right hcond]
       apply Finset.eq_empty_iff_forall_notMem.mpr
       intro x hx
       rw [Finset.mem_filter, Finset.mem_filter] at hx
@@ -1125,13 +1125,13 @@ theorem windowWeightX_sum_anchor {Δ mean : ℝ} (X : Finset (Fin m ⊕ Fin m)) 
   by_cases href : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
       anchorStatusOf s = X <;>
     by_cases hcond : |(s.card : ℝ) - mean| ≤ Δ / 16
-  · rw [if_pos hcond, if_pos ⟨href.1, href.2, hcond⟩]
-    exact (softWeightX_fiber_anchor X s).trans (if_pos href)
-  · rw [if_neg hcond, if_neg (fun h => hcond h.2.2)]
+  · rw [ite_eq_left hcond, ite_eq_left ⟨href.1, href.2, hcond⟩]
+    exact (softWeightX_fiber_anchor X s).trans (ite_eq_left href)
+  · rw [ite_eq_right hcond, ite_eq_right (fun h => hcond h.2.2)]
     simp
-  · rw [if_pos hcond, if_neg (fun h => href ⟨h.1, h.2.1⟩)]
-    exact (softWeightX_fiber_anchor X s).trans (if_neg href)
-  · rw [if_neg hcond, if_neg (fun h => hcond h.2.2)]
+  · rw [ite_eq_left hcond, ite_eq_right (fun h => href ⟨h.1, h.2.1⟩)]
+    exact (softWeightX_fiber_anchor X s).trans (ite_eq_right href)
+  · rw [ite_eq_right hcond, ite_eq_right (fun h => hcond h.2.2)]
     simp
 
 theorem anchorRefFinset_window_le {D M : ℕ} {center gap Δ : ℝ}
@@ -1203,7 +1203,7 @@ theorem anchorRefFinset_window_le {D M : ℕ} {center gap Δ : ℝ}
       · by_cases hstat : anchorStatusOf s ∈ ℱ
         · by_cases hcond : |(s.card : ℝ) - softYMean (a:=a) (b:=b) (q:=q) (r:=r) (E:=E)
               (anchorGoodExtra (P:=P) (A:=A)) (anchorStatusOf s)| ≤ Δ / 16
-          · rw [if_pos ⟨href, hstat, hcond⟩]
+          · rw [ite_eq_left ⟨href, hstat, hcond⟩]
             have h0 : ∀ X ∈ ℱ, X ≠ anchorStatusOf s →
                 (if (ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
                     anchorStatusOf s = X ∧
@@ -1211,29 +1211,29 @@ theorem anchorRefFinset_window_le {D M : ℕ} {center gap Δ : ℝ}
                       (anchorGoodExtra (P:=P) (A:=A)) X| ≤ Δ / 16)
                   then (Fintype.card (SoftFill m a b q r) : ℝ) else 0) = 0 := by
               intro X _ hne
-              exact if_neg (fun h => hne h.2.1.symm)
+              exact ite_eq_right (fun h => hne h.2.1.symm)
             rw [Finset.sum_eq_single_of_mem _ hstat h0,
-              if_pos ⟨href, rfl, hcond⟩]
-          · rw [if_neg (fun h => hcond h.2.2)]
+              ite_eq_left ⟨href, rfl, hcond⟩]
+          · rw [ite_eq_right (fun h => hcond h.2.2)]
             apply Finset.sum_eq_zero
             intro X hX
-            exact if_neg (fun h : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+            exact ite_eq_right (fun h : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
               anchorStatusOf s = X ∧
               |(s.card : ℝ) - softYMean (a:=a) (b:=b) (q:=q) (r:=r) (E:=E)
                 (anchorGoodExtra (P:=P) (A:=A)) X| ≤ Δ / 16 =>
               hcond (h.2.1.symm ▸ h.2.2))
-        · rw [if_neg (fun h => hstat h.2.1)]
+        · rw [ite_eq_right (fun h => hstat h.2.1)]
           apply Finset.sum_eq_zero
           intro X hX
-          exact if_neg (fun h : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
+          exact ite_eq_right (fun h : ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s ∧
             anchorStatusOf s = X ∧
             |(s.card : ℝ) - softYMean (a:=a) (b:=b) (q:=q) (r:=r) (E:=E)
               (anchorGoodExtra (P:=P) (A:=A)) X| ≤ Δ / 16 =>
             hstat (h.2.1.symm ▸ hX))
-      · rw [if_neg (fun h => href h.1)]
+      · rw [ite_eq_right (fun h => href h.1)]
         apply Finset.sum_eq_zero
         intro X _
-        exact if_neg (fun h => href h.1)
+        exact ite_eq_right (fun h => href h.1)
     rw [Finset.sum_congr rfl (fun s _ => hinner s)]
     have hfilterEq : Finset.univ.filter
           (fun s : Finset ((ExpanderVariables m a b q r ⊕ P) ⊕ (ExpanderClauses E q r 48 ⊕ A)) =>

@@ -111,7 +111,7 @@ theorem blockIndexedPattern_normalized (q s : I → ℕ) (width : ∀ v, 0 < s v
       (fun pick => blockIndexedPattern q s pick = P) = Fintype.piFinset choices := by
     ext pick
     rw [Fintype.mem_piFinset]
-    simpa [choices, blockIndexedPattern_eq_iff q s pick P hP]
+    simp [choices, blockIndexedPattern_eq_iff q s pick P hP]
   rw [fibers, Fintype.card_piFinset, Nat.cast_prod, ← prod_div_distrib]
   apply prod_congr rfl
   intro v _
