@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "Minimum degree for unimodal domination and total domination polynomials — Lean 4 Formalization and Verification Code"
+authors:
+  - family-names: MacKenzie
+    given-names: Andrew
+    orcid: "https://orcid.org/0009-0001-3913-4693"
+repository-code: "https://github.com/xyzzyy/domination-unimodality-threshold"
+license: MIT
+keywords:
+  - domination polynomial
+  - total domination polynomial
+  - unimodality
+  - minimum degree
+  - Lean 4
+  - Mathlib
+  - graph theory
+  - combinatorics
+preferred-citation:
+  type: article
+  title: "Minimum degree for unimodal domination and total domination polynomials"
+  authors:
+    - family-names: MacKenzie
+      given-names: Andrew
+      orcid: "https://orcid.org/0009-0001-3913-4693"
+  status: preprint
+  year: 2026
