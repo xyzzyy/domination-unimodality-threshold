@@ -1130,7 +1130,7 @@ sequences is log-concave, so this family gives no strict valleys.
 = Formalization and reproducibility
 <formalization-and-reproducibility>
 #pdf.attach("supplement.zip")
-The PDF attachment `supplement.zip` contains the Lean proofs, verification scripts, certificates, and manuscript sources. Save the attachment, extract it, and follow the instructions in `README.md`.
+The PDF attachment `supplement.zip` contains the Lean proofs, verification scripts, certificates, and manuscript sources. Save the attachment, extract it, and follow the instructions in `README.md`. The same files are available at #link("https://github.com/xyzzyy/domination-unimodality-threshold").
 
 The accompanying Lean project (`mathlib/`) proves both thresholds, the graph
 classifications, the unpadded order bounds, the finite central-mode
