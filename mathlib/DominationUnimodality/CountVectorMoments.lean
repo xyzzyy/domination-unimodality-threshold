@@ -35,6 +35,7 @@ theorem countVectorSupportWeight_nonneg (E : Finset (I × I)) (q : I → ℕ) (z
   intro v _
   exact mul_nonneg (Nat.cast_nonneg _) (pow_nonneg (positive v).le _)
 
+omit [Fintype I] in
 /-- A defective block has a positive incident count when the other blocks
 of the support have positive counts. -/
 theorem incidentCount_one_le_of_support (E : Finset (I × I))
@@ -109,6 +110,7 @@ variable (E : Finset (I × I)) (loopless : ∀ e ∈ E, e.1 ≠ e.2) (q : I → 
   {t : ℝ} (copies : 48 ≤ t) (positive : ∀ v, 0 < z v)
   (unpenalized : ∀ v, (q v : ℝ) * z v ≤ 712)
 
+omit [Fintype I] in
 private theorem supportWeight_update_val (x : (∀ v, Fin (q v + 1))) (j : I)
     (a : Fin (q j + 1)) :
     (fun v => ((Function.update x j a) v).val) =

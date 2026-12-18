@@ -73,7 +73,7 @@ theorem choose_succ_mul (N k : ℕ) : (N + 1).choose k * (N + 1 - k) = N.choose 
       simp [h1, h2]
 
 /-- Product form of the binomial shift over `b` steps. -/
-theorem choose_shift_prod (N k : ℕ) (hk : k ≤ N) : ∀ b : ℕ,
+theorem choose_shift_prod (N k : ℕ) : ∀ b : ℕ,
     (N + b).choose k * ∏ t ∈ Finset.Icc 1 b, (N + t - k)
       = N.choose k * ∏ t ∈ Finset.Icc 1 b, (N + t) := by
   intro b
@@ -103,7 +103,7 @@ theorem choose_shift_prod (N k : ℕ) (hk : k ≤ N) : ∀ b : ℕ,
       _ = N.choose k * ((N + b + 1) * ∏ t ∈ Finset.Icc 1 b, (N + t)) := by ring
 
 /-- The inclusion-exclusion terms satisfy the recurrence numerator identity. -/
-theorem altRightTerm_succ_mul {mq b n k r : ℕ} (hr : r < mq) (hk : k ≤ n) :
+theorem altRightTerm_succ_mul {mq b n k r : ℕ} (hr : r < mq) :
     altRightTerm mq b n k (r + 1) * altDen b n k r
       = -(altRightTerm mq b n k r * altNum mq b n r) := by
   have hsign : (-1 : ℤ) ^ (mq - (r + 1)) = -((-1 : ℤ) ^ (mq - r)) := by
@@ -117,7 +117,7 @@ theorem altRightTerm_succ_mul {mq b n k r : ℕ} (hr : r < mq) (hk : k ≤ n) :
         * ∏ t ∈ Finset.Icc 1 b, ((b * r + n + t - k : ℕ) : ℤ)
       = (((b * r + n).choose k : ℕ) : ℤ)
         * ∏ t ∈ Finset.Icc 1 b, ((b * r + n + t : ℕ) : ℤ) := by
-    have h := choose_shift_prod (b * r + n) k (by omega) b
+    have h := choose_shift_prod (b * r + n) k b
     rw [show b * (r + 1) + n = b * r + n + b by ring]
     exact_mod_cast h
   have eL : altRightTerm mq b n k (r + 1) * altDen b n k r
@@ -147,7 +147,7 @@ theorem altDen_ne_zero {b n k r : ℕ} (hk : k ≤ n) : altDen b n k r ≠ 0 := 
 theorem altRightTerm_succ {mq b n k r : ℕ} (hr : r < mq) (hk : k ≤ n) :
     altRightTerm mq b n k (r + 1)
       = -(altRightTerm mq b n k r * altNum mq b n r) / altDen b n k r := by
-  have h := altRightTerm_succ_mul hr hk (r := r) (mq := mq) (b := b) (n := n) (k := k)
+  have h := altRightTerm_succ_mul hr (r := r) (mq := mq) (b := b) (n := n) (k := k)
   have hD : altDen b n k r ≠ 0 := altDen_ne_zero hk
   rw [← h, mul_comm (altRightTerm mq b n k (r + 1)) (altDen b n k r),
     Int.mul_ediv_cancel_left _ hD]

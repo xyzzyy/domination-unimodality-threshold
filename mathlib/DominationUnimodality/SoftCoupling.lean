@@ -892,8 +892,7 @@ theorem softWeightX_clause_le {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra]
 /-- Pointwise coupling bound on a status fiber. -/
 theorem softPointwise {Xtra : Type*} [DecidableEq Xtra] {d : ℕ}
     (hwidth_d : ∀ v, expanderWidths m a b v ≤ d)
-    (X : Finset (Fin m ⊕ Fin m)) (x : SoftCoupled m a b q r E Xtra)
-    (hstatus : softStatusOf x.1 = X) :
+    (X : Finset (Fin m ⊕ Fin m)) (x : SoftCoupled m a b q r E Xtra) :
     |softSSize x - softYSize (defectsInStatus (softBlockEdges E) X) x| ≤
       (d:ℝ) * (∑ v ∈ defectsInStatus (softBlockEdges E) X, (softEmptyCounts x.1 v : ℝ)) +
         ∑ f ∈ E, softClauseTerm f x := by
@@ -1076,17 +1075,8 @@ theorem softWeightX_change_le {Xtra : Type*} [Fintype Xtra] [DecidableEq Xtra] {
       (defectsInStatus (softBlockEdges E) X) E
       (fun v x => (softEmptyCounts x.1 v : ℝ)) (fun f x => softClauseTerm f x)
       hw0 (by exact_mod_cast hD.le) ?_ ?_ ?_
-    · intro x hx
-      have hstatus : softStatusOf x.1 = X := by
-        by_contra hs
-        apply hx
-        have hW0 : softWeightX (E:=E) X goodExtra x = 0 := by
-          unfold softWeightX
-          rw [ite_eq_right (fun h => hs h.1)]
-          simp
-        rw [hW0]
-        simp
-      exact softPointwise hwidth_d X x hstatus
+    · intro x _
+      exact softPointwise hwidth_d X x
     · intro j hj
       have h := softWeightX_empty_le (Xtra:=Xtra) hwidth14 hnum_le hqpos X goodExtra j hj
       rw [← hTdef] at h

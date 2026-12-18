@@ -16,7 +16,7 @@ namespace DominationUnimodality
 variable {I : Type*} [DecidableEq I] [Fintype I]
 
 def bundleIndexEmbedding (q : I → ℕ) (v : I) : Fin (q v) ↪ I × ℕ :=
-  ⟨fun i => (v, i.val), fun i j h => Fin.ext (congrArg Prod.snd h)⟩
+  ⟨fun i => (v, i.val), fun _i _j h => Fin.ext (congrArg Prod.snd h)⟩
 
 def blockIndexedPattern (q s : I → ℕ) (pick : BlockBundlePick q s) : Finset (I × ℕ) :=
   univ.biUnion (fun v => (emptyBundleIndices (pick v)).map (bundleIndexEmbedding q v))

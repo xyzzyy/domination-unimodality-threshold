@@ -16,6 +16,7 @@ namespace DominationUnimodality
 
 variable {B I : Type*} [DecidableEq B] [DecidableEq I] [Fintype I]
 
+omit [DecidableEq B] in
 theorem mem_bundlePatternStatus (block : B → I) (P : Finset B) (i : I) :
     i ∈ bundlePatternStatus block P ↔ 0 < bundlePatternCounts block P i := by
   simp [bundlePatternStatus]
@@ -107,6 +108,7 @@ theorem bundlePattern_separable_sum (block : B → I) (available : Finset B)
           simp [h]
         simp [localEq, hv]
 
+omit [DecidableEq B] in
 /-- Restrict the interaction sum to the edges joining two bad blocks. -/
 theorem bundlePattern_interaction_sum (E : Finset (I × I)) (block : B → I) (P : Finset B) :
     (∑ e ∈ internalEdges E (bundlePatternStatus block P),
@@ -148,7 +150,7 @@ theorem bundlePatternStatusWeight_of_independent (E : Finset (I × I)) (block : 
 block gives a product of the hard weight and one small factor per defect. -/
 theorem bundlePatternStatusWeight_le (E : Finset (I × I)) (block : B → I)
     (z : I → ℝ) (t : ℝ) (available : Finset B) (X : Finset I) {ρ : ℝ}
-    (t0 : 0 ≤ t) (z0 : ∀ v, 0 ≤ z v) (ρ0 : 0 ≤ ρ)
+    (t0 : 0 ≤ t) (z0 : ∀ v, 0 ≤ z v)
     (small : ∀ v, (1+z v*(1/2:ℝ)^(t/2))^bundlePatternCounts block available v-1 ≤ ρ) :
     bundlePatternFamilyWeight E block z t available {X} ≤
       (∏ v ∈ isolatedBadBlocks E X, ((1+z v)^bundlePatternCounts block available v-1)) *

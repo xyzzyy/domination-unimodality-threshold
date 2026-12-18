@@ -154,6 +154,7 @@ section PiFactor
 variable {I : Type*} [Fintype I] [DecidableEq I]
 variable {A : I → Type*} [∀ i, Fintype (A i)] [∀ i, DecidableEq (A i)]
 
+omit [Fintype I] [(i : I) → Fintype (A i)] [(i : I) → DecidableEq (A i)] in
 theorem piSplitAt_symm_eq_update (j : I) (b a : A j) (z : ∀ i : {i // i ≠ j}, A i) :
     (Equiv.piSplitAt j A).symm (a, z) =
       Function.update ((Equiv.piSplitAt j A).symm (b, z)) j a := by
@@ -162,6 +163,7 @@ theorem piSplitAt_symm_eq_update (j : I) (b a : A j) (z : ∀ i : {i // i ≠ j}
   · subst i; simp [Equiv.piSplitAt]
   · simp [Equiv.piSplitAt, eq]
 
+omit [(i : I) → DecidableEq (A i)] in
 /-- If the conditional sum at one coordinate vanishes for every fixing of
 the other coordinates, then the product with any observable of a different
 coordinate also vanishes. -/

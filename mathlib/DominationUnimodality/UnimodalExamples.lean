@@ -19,7 +19,7 @@ open Finset Polynomial
 namespace DominationUnimodality
 
 /-- Binomial coefficients are adjacent log-concave at positive indices. -/
-theorem choose_adj_logConcave (r k : ℕ) (hk : 1 ≤ k) :
+theorem choose_adj_logConcave (r k : ℕ) :
     r.choose k * r.choose (k + 2) ≤ r.choose (k + 1) * r.choose (k + 1) := by
   by_cases hkr : k < r
   · have hα : r.choose (k + 1) * (k + 1) = r.choose k * (r - k) :=
@@ -58,7 +58,7 @@ theorem choose_adj_logConcave (r k : ℕ) (hk : 1 ≤ k) :
 coefficients afterwards. -/
 def seqNonempty (r k : ℕ) : ℕ := if k = 0 then 0 else r.choose k
 
-theorem seqNonempty_intervalLogConcave {r : ℕ} (hr : 0 < r) :
+theorem seqNonempty_intervalLogConcave {r : ℕ} :
     IntervalLogConcave (seqNonempty r) 1 r := by
   refine ⟨?_, ?_, ?_⟩
   · intro k hk1 hk2
@@ -81,8 +81,7 @@ theorem seqNonempty_intervalLogConcave {r : ℕ} (hr : 0 < r) :
       have e2 : seqNonempty r (k + 2) = r.choose (k + 2) := by
         simp [seqNonempty]
       rw [e0, e1, e2]
-      have hk1 : 1 ≤ k := Nat.one_le_iff_ne_zero.mpr hk0
-      exact choose_adj_logConcave r k hk1
+      exact choose_adj_logConcave r k
 
 theorem coeff_rankPolynomial_nonempty (r k : ℕ) :
     (rankPolynomial (fun s : Finset (Fin r) => s.Nonempty)).coeff k = seqNonempty r k := by
@@ -123,8 +122,8 @@ theorem unimodal_totalDominationPolynomial_completeBipartite (r s : ℕ)
         * rankPolynomial (fun t : Finset (Fin s) => t.Nonempty)).coeff)
       = convSeq (seqNonempty r) (seqNonempty s) from funext hcoeff]
   exact unimodalThrough_of_noStrictValley
-    (convSeq_intervalLogConcave (seqNonempty_intervalLogConcave hr)
-      (seqNonempty_intervalLogConcave hs) (by omega) (by omega)).noStrictValley _
+    (convSeq_intervalLogConcave seqNonempty_intervalLogConcave
+      seqNonempty_intervalLogConcave (by omega) (by omega)).noStrictValley _
 
 theorem hits_top_true_iff {n : ℕ} (hn : 0 < n) (s : Finset (Fin n)) :
     hits (neighborhoodFamily (⊤ : SimpleGraph (Fin n)) true) s ↔ s.Nonempty := by
@@ -183,7 +182,7 @@ theorem seqTop_intervalLogConcave (n : ℕ) : IntervalLogConcave (seqTop n) 2 n 
       have e2 : seqTop n (k + 2) = n.choose (k + 2) := by
         simp [seqTop, show 2 ≤ k + 2 by omega]
       rw [e0, e1, e2]
-      exact choose_adj_logConcave n k (by omega)
+      exact choose_adj_logConcave n k
     · have e0 : seqTop n k = 0 := by simp [seqTop, hk2]
       rw [e0]
       simp
@@ -239,7 +238,7 @@ theorem unimodal_dominationPolynomial_top (n : ℕ) (hn : 0 < n) (closed : Bool)
     have hfun : (dominationPolynomial (⊤ : SimpleGraph (Fin n)) true).coeff = seqNonempty n :=
       funext (coeff_dominationPolynomial_top_true hn)
     rw [hfun]
-    exact unimodalThrough_of_noStrictValley (seqNonempty_intervalLogConcave hn).noStrictValley n
+    exact unimodalThrough_of_noStrictValley (seqNonempty_intervalLogConcave).noStrictValley n
 
 theorem hits_bot_true_iff {n : ℕ} (s : Finset (Fin n)) :
     hits (neighborhoodFamily (⊥ : SimpleGraph (Fin n)) true) s ↔ s = univ := by
@@ -294,7 +293,7 @@ theorem unimodal_dominationPolynomial_bot_true (n : ℕ) :
 
 noncomputable instance {α β : Type*} [DecidableEq α] [DecidableEq β] (G : SimpleGraph α) (H : SimpleGraph β)
     [DecidableRel G.Adj] [DecidableRel H.Adj] : DecidableRel (SimpleGraph.sum G H).Adj :=
-  fun x y => Classical.propDecidable _
+  fun _x _y => Classical.propDecidable _
 
 theorem hits_sum_iff {α β : Type*} [Fintype α] [Fintype β] [DecidableEq α] [DecidableEq β]
     (G : SimpleGraph α) (H : SimpleGraph β) [DecidableRel G.Adj] [DecidableRel H.Adj]

@@ -34,7 +34,7 @@ theorem softNonemptyMean_eq (s : ℕ) :
 
 /-- Expected filled size of one block given its bundle choices. -/
 noncomputable def softFilledMean (B : Finset (Fin m ⊕ Fin m)) (v : Fin m ⊕ Fin m)
-    (chv : ∀ j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) : ℝ :=
+    (chv : ∀ _j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) : ℝ :=
   ∑ j, if v ∈ B ∧ chv j = ∅ then softNonemptyMean (expanderWidths m a b v) else ((chv j).card : ℝ)
 
 /-- Expected filled size given all bundle choices. -/
@@ -48,7 +48,7 @@ noncomputable def softμ' (I : Finset (Fin m ⊕ Fin m)) (v : Fin m ⊕ Fin m) :
 
 /-- Centered filled mean of one block. -/
 noncomputable def softXi (B I : Finset (Fin m ⊕ Fin m)) (v : Fin m ⊕ Fin m)
-    (chv : ∀ j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) : ℝ :=
+    (chv : ∀ _j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) : ℝ :=
   softFilledMean B v chv - softμ' (a:=a) (b:=b) (q:=q) (r:=r) I v
 
 theorem softμ'_notMem {I : Finset (Fin m ⊕ Fin m)} {v : Fin m ⊕ Fin m} (hv : v ∉ I) :
@@ -72,7 +72,7 @@ theorem softμ'_sum (I : Finset (Fin m ⊕ Fin m)) :
   simp
 
 theorem softFilledMean_of_notMemB {B : Finset (Fin m ⊕ Fin m)} {v : Fin m ⊕ Fin m}
-    (hv : v ∉ B) (chv : ∀ j : Fin (expanderBundleNumbers q r v),
+    (hv : v ∉ B) (chv : ∀ _j : Fin (expanderBundleNumbers q r v),
       Finset (Fin (expanderWidths m a b v))) :
     softFilledMean B v chv = bundleBlockSize chv := by
   unfold softFilledMean bundleBlockSize
@@ -89,7 +89,7 @@ theorem softExpanderMeanGood_eq (hw : ∀ v, 0 < expanderWidths m a b v) (v : Fi
 
 theorem softXi_eq_sum (hw : ∀ v, 0 < expanderWidths m a b v)
     {B I : Finset (Fin m ⊕ Fin m)} {v : Fin m ⊕ Fin m} (hvB : v ∈ B) (hvI : v ∉ I)
-    (chv : ∀ j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) :
+    (chv : ∀ _j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) :
     softXi B I v chv =
       ∑ j, (if chv j = ∅ then (0:ℝ) else ((chv j).card : ℝ) -
         softNonemptyMean (expanderWidths m a b v)) := by
@@ -104,7 +104,7 @@ theorem softXi_eq_sum (hw : ∀ v, 0 < expanderWidths m a b v)
   by_cases hj : chv j = ∅ <;> simp [hvB, hj]
 
 theorem softXi_of_notMemB {B I : Finset (Fin m ⊕ Fin m)} {v : Fin m ⊕ Fin m}
-    (hvB : v ∉ B) (chv : ∀ j : Fin (expanderBundleNumbers q r v),
+    (hvB : v ∉ B) (chv : ∀ _j : Fin (expanderBundleNumbers q r v),
       Finset (Fin (expanderWidths m a b v))) :
     softXi B I v chv = bundleBlockSize chv - softμ' (a:=a) (b:=b) (q:=q) (r:=r) I v := by
   unfold softXi
@@ -156,19 +156,19 @@ def softBundleEmptyCount {n s : ℕ} (a : Fin n → Finset (Fin s)) : ℕ :=
 
 /-- Empty count of the remaining blocks in a split choice. -/
 def softRestCount {v : Fin m ⊕ Fin m}
-    (rest : ∀ w : {w // w ≠ v}, ∀ j : Fin (expanderBundleNumbers q r w.1),
+    (rest : ∀ w : {w // w ≠ v}, ∀ _j : Fin (expanderBundleNumbers q r w.1),
       Finset (Fin (expanderWidths m a b w.1))) (w : Fin m ⊕ Fin m) : ℕ :=
   if h : w = v then 0 else softBundleEmptyCount (rest ⟨w, h⟩)
 
 /-- Empty count at the end opposite `v` for an incident block edge. -/
 def softOppCount {v : Fin m ⊕ Fin m}
-    (rest : ∀ w : {w // w ≠ v}, ∀ j : Fin (expanderBundleNumbers q r w.1),
+    (rest : ∀ w : {w // w ≠ v}, ∀ _j : Fin (expanderBundleNumbers q r w.1),
       Finset (Fin (expanderWidths m a b w.1))) (e : (Fin m ⊕ Fin m) × (Fin m ⊕ Fin m)) : ℕ :=
   if e.1 = v then softRestCount rest e.2 else softRestCount rest e.1
 
 /-- The part of the soft weight independent of the updated block. -/
 noncomputable def softC0 (X : Finset (Fin m ⊕ Fin m)) (v : Fin m ⊕ Fin m)
-    (rest : ∀ w : {w // w ≠ v}, ∀ j : Fin (expanderBundleNumbers q r w.1),
+    (rest : ∀ w : {w // w ≠ v}, ∀ _j : Fin (expanderBundleNumbers q r w.1),
       Finset (Fin (expanderWidths m a b w.1))) : ℝ :=
   (∏ e ∈ (softBlockEdges E).filter (fun e => ¬(e.1 = v ∨ e.2 = v)),
     (1/2 : ℝ)^(48 * (softRestCount rest e.1 : ℝ) * (softRestCount rest e.2 : ℝ))) *
@@ -176,7 +176,7 @@ noncomputable def softC0 (X : Finset (Fin m ⊕ Fin m)) (v : Fin m ⊕ Fin m)
 
 /-- The incident-edge penalty as a function of the updated empty count. -/
 noncomputable def softPsi (v : Fin m ⊕ Fin m)
-    (rest : ∀ w : {w // w ≠ v}, ∀ j : Fin (expanderBundleNumbers q r w.1),
+    (rest : ∀ w : {w // w ≠ v}, ∀ _j : Fin (expanderBundleNumbers q r w.1),
       Finset (Fin (expanderWidths m a b w.1))) (k : ℕ) : ℝ :=
   ∏ e ∈ (softBlockEdges E).filter (fun e => e.1 = v ∨ e.2 = v),
     (1/2 : ℝ)^(48 * (k : ℝ) * (softOppCount rest e : ℝ))
@@ -194,10 +194,10 @@ theorem softWp_nonneg (X : Finset (Fin m ⊕ Fin m))
   split <;> norm_num
 
 theorem softWp_piSplitAt (X : Finset (Fin m ⊕ Fin m)) (v : Fin m ⊕ Fin m)
-    (chv : ∀ j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v)))
-    (rest : ∀ w : {w // w ≠ v}, ∀ j : Fin (expanderBundleNumbers q r w.1),
+    (chv : ∀ _j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v)))
+    (rest : ∀ w : {w // w ≠ v}, ∀ _j : Fin (expanderBundleNumbers q r w.1),
       Finset (Fin (expanderWidths m a b w.1))) :
-    softWp (E:=E) X ((Equiv.piSplitAt v (fun w => ∀ j : Fin (expanderBundleNumbers q r w),
+    softWp (E:=E) X ((Equiv.piSplitAt v (fun w => ∀ _j : Fin (expanderBundleNumbers q r w),
       Finset (Fin (expanderWidths m a b w)))).symm (chv, rest)) =
       softC0 (E:=E) X v rest *
         (if 0 < softBundleEmptyCount chv ↔ v ∈ X then 1 else 0) *
@@ -301,11 +301,11 @@ theorem softWp_piSplitAt (X : Finset (Fin m ⊕ Fin m)) (v : Fin m ⊕ Fin m)
 
 theorem softUpdate_eq_symm (v : Fin m ⊕ Fin m)
     (x : BlockBundlePick (expanderBundleNumbers q r) (expanderWidths m a b))
-    (chv : ∀ j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) :
+    (chv : ∀ _j : Fin (expanderBundleNumbers q r v), Finset (Fin (expanderWidths m a b v))) :
     Function.update x v chv =
-      (Equiv.piSplitAt v (fun w => ∀ j : Fin (expanderBundleNumbers q r w),
+      (Equiv.piSplitAt v (fun w => ∀ _j : Fin (expanderBundleNumbers q r w),
         Finset (Fin (expanderWidths m a b w)))).symm
-        (chv, ((Equiv.piSplitAt v (fun w => ∀ j : Fin (expanderBundleNumbers q r w),
+        (chv, ((Equiv.piSplitAt v (fun w => ∀ _j : Fin (expanderBundleNumbers q r w),
           Finset (Fin (expanderWidths m a b w)))) x).2) := by
   classical
   have h2 : (x v, ((Equiv.piSplitAt v (fun w => ∀ j : Fin (expanderBundleNumbers q r w),
@@ -524,7 +524,7 @@ theorem softNonempty_secondMoment_le (s : ℕ) (hs : 0 < s) :
         have hs0 : (0:ℝ) ≤ (s : ℝ) := Nat.cast_nonneg _
         linarith
 
-theorem countMean_subtype_card (s : ℕ) (hs : 0 < s) :
+theorem countMean_subtype_card (s : ℕ) :
     countMean (univ : Finset {t : Finset (Fin s) // t.Nonempty})
       (fun u => ((u.1.card : ℝ))) = softNonemptyMean s := by
   have hcard : Fintype.card {t : Finset (Fin s) // t.Nonempty} =
@@ -551,7 +551,7 @@ theorem countMean_subtype_card (s : ℕ) (hs : 0 < s) :
   unfold softNonemptyMean countMean
   rw [Finset.card_univ, hcard, hsum]
 
-theorem countSecondMoment_subtype_card (s : ℕ) (hs : 0 < s) (μ : ℝ) :
+theorem countSecondMoment_subtype_card (s : ℕ) (μ : ℝ) :
     countSecondMoment (univ : Finset {t : Finset (Fin s) // t.Nonempty})
       (fun u => ((u.1.card : ℝ))) μ =
     countSecondMoment (univ.filter Finset.Nonempty)
@@ -587,7 +587,7 @@ theorem countSecondMoment_subtype_card (s : ℕ) (hs : 0 < s) (μ : ℝ) :
 theorem softFill_coord_mean (hw : ∀ v, 0 < expanderWidths m a b v)
     (B : Finset (Fin m ⊕ Fin m))
     (ch : BlockBundlePick (expanderBundleNumbers q r) (expanderWidths m a b)) (v : Fin m ⊕ Fin m) :
-    countMean univ (fun gv : ∀ j : Fin (expanderBundleNumbers q r v),
+    countMean univ (fun gv : ∀ _j : Fin (expanderBundleNumbers q r v),
         {t : Finset (Fin (expanderWidths m a b v)) // t.Nonempty} =>
       ∑ j, if v ∈ B ∧ ch v j = ∅ then (((gv j).1.card : ℝ))
         else ((ch v j).card : ℝ)) = softFilledMean B v (ch v) := by
@@ -603,7 +603,7 @@ theorem softFill_coord_mean (hw : ∀ v, 0 < expanderWidths m a b v)
   intro j _
   by_cases hcond : v ∈ B ∧ ch v j = ∅
   · simp only [ite_eq_left hcond]
-    exact countMean_subtype_card _ (hw v)
+    exact countMean_subtype_card _
   · simp only [ite_eq_right hcond]
     have : Nonempty {t : Finset (Fin (expanderWidths m a b v)) // t.Nonempty} :=
       ⟨⟨{⟨0, hw v⟩}, singleton_nonempty _⟩⟩
@@ -664,7 +664,7 @@ theorem softFill_secondMoment_le (hw : ∀ v, 0 < expanderWidths m a b v)
     intro j
     by_cases hcond : v ∈ B ∧ ch v j = ∅
     · simp only [ite_eq_left hcond]
-      exact countMean_subtype_card _ (hw v)
+      exact countMean_subtype_card _
     · simp only [ite_eq_right hcond]
       have : Nonempty {t : Finset (Fin (expanderWidths m a b v)) // t.Nonempty} :=
         ⟨⟨{⟨0, hw v⟩}, singleton_nonempty _⟩⟩
@@ -682,7 +682,7 @@ theorem softFill_secondMoment_le (hw : ∀ v, 0 < expanderWidths m a b v)
         intro j _
         by_cases hcond : v ∈ B ∧ ch v j = ∅
         · simp only [ite_eq_left hcond]
-          rw [countSecondMoment_subtype_card _ (hw v)]
+          rw [countSecondMoment_subtype_card _]
           exact softNonempty_secondMoment_le _ (hw v)
         · simp only [ite_eq_right hcond]
           rw [countSecondMoment_const']
@@ -705,7 +705,7 @@ theorem softFiber_coord_sum {ι : Type*} [Fintype ι] [DecidableEq ι] {w : ℕ}
     (j : ι) (κv : ℕ) (F : Finset (Fin w) → ℝ) :
     (∑ f ∈ univ.filter (fun f : ι → Finset (Fin w) =>
         (univ.filter (fun i => f i = ∅)).card = κv), F (f j))
-    = ∑ t, F t * ((univ.filter (fun rest : ∀ i : {i // i ≠ j}, Finset (Fin w) =>
+    = ∑ t, F t * ((univ.filter (fun rest : ∀ _i : {i // i ≠ j}, Finset (Fin w) =>
         (univ.filter (fun i => rest i = ∅)).card + (if t = ∅ then 1 else 0) = κv)).card : ℝ) := by
   classical
   rw [Finset.sum_filter]
@@ -780,7 +780,7 @@ theorem softFiber_coord2_sum {ι : Type*} [Fintype ι] [DecidableEq ι] {w : ℕ
     (∑ f ∈ univ.filter (fun f : ι → Finset (Fin w) =>
         (univ.filter (fun i => f i = ∅)).card = κv), F (f j) * G (f k))
     = ∑ tj, ∑ tk, F tj * G tk *
-        ((univ.filter (fun rest2 : ∀ i : {i : {x // x ≠ j} // i ≠ ⟨k, hjk⟩},
+        ((univ.filter (fun rest2 : ∀ _i : {i : {x // x ≠ j} // i ≠ ⟨k, hjk⟩},
             Finset (Fin w) =>
           (univ.filter (fun i => rest2 i = ∅)).card +
             ((if tj = ∅ then 1 else 0) + (if tk = ∅ then 1 else 0)) = κv)).card : ℝ) := by
@@ -897,7 +897,7 @@ theorem softFiber_coord2_sum {ι : Type*} [Fintype ι] [DecidableEq ι] {w : ℕ
     rw [hinner0, mul_zero, hRHS]
 
 noncomputable def softRestCard (w : ℕ) {n : ℕ} (κv : ℕ) (j : Fin n) (e : ℕ) : ℝ :=
-  ((univ.filter (fun rest : ∀ i : {i // i ≠ j}, Finset (Fin w) =>
+  ((univ.filter (fun rest : ∀ _i : {i // i ≠ j}, Finset (Fin w) =>
     (univ.filter (fun i => rest i = ∅)).card + e = κv)).card : ℝ)
 
 theorem softFiber_coord_sum' {n w : ℕ}
@@ -1631,7 +1631,7 @@ theorem mem_defectsInStatus_iff {edges : Finset ((Fin m ⊕ Fin m) × (Fin m ⊕
 theorem isolated_other_notMem {edges : Finset ((Fin m ⊕ Fin m) × (Fin m ⊕ Fin m))}
     {X : Finset (Fin m ⊕ Fin m)} {v : Fin m ⊕ Fin m}
     (hv : v ∈ isolatedBadBlocks edges X)
-    {e : (Fin m ⊕ Fin m) × (Fin m ⊕ Fin m)} (he : e ∈ edges) (hinc : e.1 = v ∨ e.2 = v) :
+    {e : (Fin m ⊕ Fin m) × (Fin m ⊕ Fin m)} (he : e ∈ edges) :
     (e.1 = v → e.2 ∉ X) ∧ (e.2 = v → e.1 ∉ X) := by
   have hvX : v ∈ X := (mem_sdiff.mp hv).1
   have hnd : v ∉ defectsInStatus edges X := (mem_sdiff.mp hv).2
@@ -1808,7 +1808,7 @@ theorem sum_range_choose_pow_mul_pred (n : ℕ) (x : ℝ) :
   · have hn01 : n = 0 ∨ n = 1 := by omega
     rcases hn01 with rfl | rfl <;> simp [Finset.sum_range_succ]
 
-theorem softEmptyCount_sq_sum_le {n w : ℕ} (hw : 0 < w) :
+theorem softEmptyCount_sq_sum_le {n w : ℕ} :
     (∑ f : Fin n → Finset (Fin w), ((softBundleEmptyCount f : ℝ))^2) ≤
       (2:ℝ)^(w*n) * (((n:ℝ) * ((2:ℝ)^w)⁻¹) + ((n:ℝ) * ((2:ℝ)^w)⁻¹)^2) := by
   classical
@@ -2177,7 +2177,7 @@ theorem softBadFiber_center_sq_le {n w : ℕ} (hw : 0 < w)
           softBundleEmptyCount f = k)).card : ℝ)) * (k:ℝ)^2) ≤
         (2:ℝ)^(w*n) * (((n:ℝ) * ((2:ℝ)^w)⁻¹) + ((n:ℝ) * ((2:ℝ)^w)⁻¹)^2) := by
       rw [← sum_emptyCount_eq_sum_fiber (fun k => ((k:ℝ))^2)]
-      exact softEmptyCount_sq_sum_le hw
+      exact softEmptyCount_sq_sum_le
     have hLHS : (∑ k ∈ range (n+1), (if 0 < k then
           (((univ.filter (fun f : Fin n → Finset (Fin w) =>
             softBundleEmptyCount f = k)).card : ℝ)) *
@@ -2329,7 +2329,7 @@ theorem softMF_fiber_sum (hw : ∀ v, 0 < expanderWidths m a b v)
 theorem softFiber_card_eq_prod (u : ∀ v, Fin (expanderBundleNumbers q r v + 1)) :
     (((univ.filter (fun ch : BlockBundlePick (expanderBundleNumbers q r)
         (expanderWidths m a b) => ∀ v, softEmptyCounts ch v = (u v).val)).card : ℝ)) =
-      ∏ v, (((univ.filter (fun chv : ∀ j : Fin (expanderBundleNumbers q r v),
+      ∏ v, (((univ.filter (fun chv : ∀ _j : Fin (expanderBundleNumbers q r v),
         Finset (Fin (expanderWidths m a b v)) =>
           softBundleEmptyCount chv = (u v).val)).card : ℝ)) := by
   classical
@@ -2361,7 +2361,7 @@ theorem softWp_sum_kappa (X : Finset (Fin m ⊕ Fin m))
       ∑ u : ∀ v, Fin (expanderBundleNumbers q r v + 1),
         (if ∀ v, 0 < (u v).val ↔ v ∈ X then
           (1/2:ℝ)^(48 * ∑ e ∈ softBlockEdges E, ((u e.1).val : ℝ) * ((u e.2).val : ℝ)) *
-            (∏ v, (((univ.filter (fun chv : ∀ j : Fin (expanderBundleNumbers q r v),
+            (∏ v, (((univ.filter (fun chv : ∀ _j : Fin (expanderBundleNumbers q r v),
               Finset (Fin (expanderWidths m a b v)) =>
                 softBundleEmptyCount chv = (u v).val)).card : ℝ))) * F u
          else 0) := by
@@ -2395,7 +2395,7 @@ noncomputable def softRestWeight (v0 : Fin m ⊕ Fin m)
       ((⟨0, Nat.succ_pos _⟩ : Fin (expanderBundleNumbers q r v0 + 1)), rest)) e.1).val : ℝ) *
     ((((Equiv.piSplitAt v0 (fun v => Fin (expanderBundleNumbers q r v + 1))).symm
       ((⟨0, Nat.succ_pos _⟩ : Fin (expanderBundleNumbers q r v0 + 1)), rest)) e.2).val : ℝ)) *
-  ∏ w : {w // w ≠ v0}, (((univ.filter (fun chv : ∀ j : Fin (expanderBundleNumbers q r w.1),
+  ∏ w : {w // w ≠ v0}, (((univ.filter (fun chv : ∀ _j : Fin (expanderBundleNumbers q r w.1),
     Finset (Fin (expanderWidths m a b w.1)) =>
       softBundleEmptyCount chv = (rest w).val)).card : ℝ))
 
@@ -2406,7 +2406,7 @@ theorem softκ_factor_isolated {X : Finset (Fin m ⊕ Fin m)} {v0 : Fin m ⊕ Fi
     (∑ u : ∀ v, Fin (expanderBundleNumbers q r v + 1),
       (if ∀ v, 0 < (u v).val ↔ v ∈ X then
         (1/2:ℝ)^(48 * ∑ e ∈ softBlockEdges E, ((u e.1).val : ℝ) * ((u e.2).val : ℝ)) *
-          (∏ v, (((univ.filter (fun chv : ∀ j : Fin (expanderBundleNumbers q r v),
+          (∏ v, (((univ.filter (fun chv : ∀ _j : Fin (expanderBundleNumbers q r v),
             Finset (Fin (expanderWidths m a b v)) =>
               softBundleEmptyCount chv = (u v).val)).card : ℝ))) * f (u v0).val *
           g (fun w => u w.1)
@@ -2416,7 +2416,7 @@ theorem softκ_factor_isolated {X : Finset (Fin m ⊕ Fin m)} {v0 : Fin m ⊕ Fi
         softRestWeight (a:=a) (b:=b) (E:=E) v0 rest * g rest else 0)) *
     (∑ k : Fin (expanderBundleNumbers q r v0 + 1),
       (if 0 < k.val ↔ v0 ∈ X then
-        (((univ.filter (fun chv : ∀ j : Fin (expanderBundleNumbers q r v0),
+        (((univ.filter (fun chv : ∀ _j : Fin (expanderBundleNumbers q r v0),
           Finset (Fin (expanderWidths m a b v0)) =>
             softBundleEmptyCount chv = k.val)).card : ℝ)) * f k.val else 0)) := by
   classical
@@ -2467,10 +2467,10 @@ theorem softκ_factor_isolated {X : Finset (Fin m ⊕ Fin m)} {v0 : Fin m ⊕ Fi
     · by_cases h2 : e'.2 = v0
       · exfalso
         have hv0X : v0 ∈ X := (mem_sdiff.mp hv0).1
-        have hnot := (isolated_other_notMem hv0 he' (Or.inl h1)).1 h1
+        have hnot := (isolated_other_notMem hv0 he').1 h1
         rw [h2] at hnot
         exact hnot hv0X
-      · have hother : e'.2 ∉ X := (isolated_other_notMem hv0 he' (Or.inl h1)).1 h1
+      · have hother : e'.2 ∉ X := (isolated_other_notMem hv0 he').1 h1
         have happ2 : (e.symm (k, rest)) e'.2 = rest ⟨e'.2, h2⟩ :=
           happly k rest ⟨e'.2, h2⟩
         have hval2 : ((e.symm (k, rest)) e'.2).val = 0 := by
@@ -2483,7 +2483,7 @@ theorem softκ_factor_isolated {X : Finset (Fin m ⊕ Fin m)} {v0 : Fin m ⊕ Fi
         rw [hval2, hval0]
         simp
     · by_cases h2 : e'.2 = v0
-      · have hother : e'.1 ∉ X := (isolated_other_notMem hv0 he' (Or.inr h2)).2 h2
+      · have hother : e'.1 ∉ X := (isolated_other_notMem hv0 he').2 h2
         have happ1 : (e.symm (k, rest)) e'.1 = rest ⟨e'.1, h1⟩ :=
           happly k rest ⟨e'.1, h1⟩
         have hval1 : ((e.symm (k, rest)) e'.1).val = 0 := by
@@ -3184,7 +3184,7 @@ theorem softBadFiber_center_sub_sum_eq_zero (hw : ∀ v, 0 < expanderWidths m a 
     (hvI : v ∈ isolatedBadBlocks (softBlockEdges E) X) :
     (∑ k : Fin (expanderBundleNumbers q r v + 1),
       (if 0 < k.val ↔ v ∈ X then
-        (((univ.filter (fun chv : ∀ j : Fin (expanderBundleNumbers q r v),
+        (((univ.filter (fun chv : ∀ _j : Fin (expanderBundleNumbers q r v),
           Finset (Fin (expanderWidths m a b v)) =>
             softBundleEmptyCount chv = k.val)).card : ℝ)) *
           (softBlockCenter (a:=a) (b:=b) (q:=q) (r:=r) (defectsInStatus (softBlockEdges E) X) v k.val -
@@ -3261,7 +3261,7 @@ theorem softBadFiber_center_sq_fin_le (hw : ∀ v, 0 < expanderWidths m a b v)
     (hvI : v ∈ isolatedBadBlocks (softBlockEdges E) X) :
     (∑ k : Fin (expanderBundleNumbers q r v + 1),
       (if 0 < k.val ↔ v ∈ X then
-        (((univ.filter (fun chv : ∀ j : Fin (expanderBundleNumbers q r v),
+        (((univ.filter (fun chv : ∀ _j : Fin (expanderBundleNumbers q r v),
           Finset (Fin (expanderWidths m a b v)) =>
             softBundleEmptyCount chv = k.val)).card : ℝ)) *
           (softBlockCenter (a:=a) (b:=b) (q:=q) (r:=r) (defectsInStatus (softBlockEdges E) X) v k.val -

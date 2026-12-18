@@ -164,7 +164,7 @@ theorem exists_roundedSoftPhases {m a b : ℕ} (mLarge : 262144 ≤ m)
       rw [indexedBundleSet_counts]
       exact (zBounds j v).2.2.1
     simpa only [wEq] using bundlePatternStatusWeight_le J Prod.fst z 48 (available j) X
-      (by norm_num) z0 (by norm_num) small
+      (by norm_num) z0 small
   have wStart : w 0 = Sum.elim (fun _ => bundleBadRatio a qLeft) (fun _ => bundleBadRatio b qMin) := by
     funext v
     cases v <;> simp [w, s, q, rStart]

@@ -119,16 +119,16 @@ theorem pf2_gap (h : IntervalLogConcave a lo hi) : ∀ s i k, lo ≤ i → i ≤
     exact hstep.trans hih
 
 /-- The four-term form of log-concavity on the interval. -/
-theorem pf2 (h : IntervalLogConcave a lo hi) {i j k l : ℕ} (hi0 : lo ≤ i) (hij : i ≤ j) (hjk : j ≤ k) (hkl : k ≤ l)
+theorem pf2 (h : IntervalLogConcave a lo hi) {i j k l : ℕ} (hi0 : lo ≤ i) (hij : i ≤ j) (hjk : j ≤ k)
     (hl1 : l ≤ hi) (hsum : i + l = j + k) : a i * a l ≤ a j * a k := by
   have h := h.pf2_gap (j - i) i k hi0 (hij.trans hjk) (by omega)
   rwa [show i + (j - i) = j by omega, show k + (j - i) = l by omega] at h
 
 /-- The four-term form for all indices, using the zeros outside. -/
-theorem pf2_all (h : IntervalLogConcave a lo hi) {i j k l : ℕ} (hij : i ≤ j) (hjk : j ≤ k) (hkl : k ≤ l)
+theorem pf2_all (h : IntervalLogConcave a lo hi) {i j k l : ℕ} (hij : i ≤ j) (hjk : j ≤ k)
     (hsum : i + l = j + k) : a i * a l ≤ a j * a k := by
   by_cases hall : lo ≤ i ∧ l ≤ hi
-  · exact h.pf2 hall.1 hij hjk hkl hall.2 hsum
+  · exact h.pf2 hall.1 hij hjk hall.2 hsum
   · simp only [not_and_or, not_le] at hall
     rcases hall with h1 | h2
     · rw [h.zero_out i (Or.inl h1)]
@@ -153,14 +153,13 @@ theorem intExt_natCast (a : ℕ → ℕ) (n : ℕ) : intExt a (n : ℤ) = (a n :
 
 /-- The four-term inequality for the extended sequence. -/
 theorem pf2_int {a : ℕ → ℕ} {lo hi : ℕ} (h : IntervalLogConcave a lo hi)
-    (p q r s : ℤ) (hpq : p ≤ q) (hqr : q ≤ r) (hrs : r ≤ s) (hsum : p + s = q + r) :
+    (p q r s : ℤ) (hpq : p ≤ q) (hqr : q ≤ r) (hsum : p + s = q + r) :
     intExt a p * intExt a s ≤ intExt a q * intExt a r := by
   by_cases hp0 : 0 ≤ p
   · by_cases hs1 : s ≤ (hi : ℤ)
     · by_cases hlo : lo ≤ p.toNat
       · have h1 : p.toNat ≤ q.toNat := Int.toNat_le_toNat hpq
         have h2 : q.toNat ≤ r.toNat := Int.toNat_le_toNat hqr
-        have h3 : r.toNat ≤ s.toNat := Int.toNat_le_toNat hrs
         have h4 : s.toNat ≤ hi := by
           have := Int.toNat_le_toNat hs1
           simpa using this
@@ -171,7 +170,7 @@ theorem pf2_int {a : ℕ → ℕ} {lo hi : ℕ} (h : IntervalLogConcave a lo hi)
               Int.toNat_of_nonneg (show (0 : ℤ) ≤ s by omega)]
             linarith [hsum]
           exact_mod_cast hcast
-        have hnat := h.pf2 hlo h1 h2 h3 h4 hsumN
+        have hnat := h.pf2 hlo h1 h2 h4 hsumN
         rw [intExt_of_nonneg hp0, intExt_of_nonneg (show (0 : ℤ) ≤ q by omega),
           intExt_of_nonneg (show (0 : ℤ) ≤ r by omega),
           intExt_of_nonneg (show (0 : ℤ) ≤ s by omega)]
@@ -354,7 +353,7 @@ theorem convSeq_intervalLogConcave {a b : ℕ → ℕ} {loa hia lob hib : ℕ}
     have hAneg : ∀ x y : ℤ, x < y →
         intExt a x * intExt a (y + 1) - intExt a (x + 1) * intExt a y ≤ 0 := by
       intro x y hxy
-      have hpf := pf2_int ha x (x + 1) y (y + 1) (by omega) (by omega) (by omega) (by ring)
+      have hpf := pf2_int ha x (x + 1) y (y + 1) (by omega) (by omega) (by ring)
       linarith [hpf]
     have hBnn : ∀ x y : ℤ, x < y →
         intExt b ((n : ℤ) + 1 - x) * intExt b ((n : ℤ) - y)
@@ -362,10 +361,10 @@ theorem convSeq_intervalLogConcave {a b : ℕ → ℕ} {loa hia lob hib : ℕ}
       intro x y hxy
       rcases le_total ((n : ℤ) - x) ((n : ℤ) + 1 - y) with hle | hge
       · have hpf := pf2_int hb ((n : ℤ) - y) ((n : ℤ) - x) ((n : ℤ) + 1 - y) ((n : ℤ) + 1 - x)
-          (by omega) hle (by omega) (by ring)
+          (by omega) hle (by ring)
         rwa [mul_comm (intExt b ((n : ℤ) + 1 - x)) (intExt b ((n : ℤ) - y))]
       · have hpf := pf2_int hb ((n : ℤ) - y) ((n : ℤ) + 1 - y) ((n : ℤ) - x) ((n : ℤ) + 1 - x)
-          (by omega) hge (by omega) (by ring)
+          (by omega) hge (by ring)
         rwa [mul_comm (intExt b ((n : ℤ) + 1 - x)) (intExt b ((n : ℤ) - y)),
           mul_comm (intExt b ((n : ℤ) - x)) (intExt b ((n : ℤ) + 1 - y))]
     have hterm : ∀ i j : ℤ,

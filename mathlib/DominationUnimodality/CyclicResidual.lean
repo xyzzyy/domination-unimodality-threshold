@@ -291,7 +291,7 @@ theorem sum_range_pow_succ_le_div {r : ℝ} (hr0 : 0 ≤ r) (hr1 : r < 1) (N : �
 /-- Per-word bound from entry bounds: downward entries cost at most `e` and
 all other entries cost at most `1`, so a word costs at most `e` to the number
 of downward transitions. -/
-theorem cyclicWordWeight_le_pow_of_entry_le {e : ℝ} (he : 0 ≤ e)
+theorem cyclicWordWeight_le_pow_of_entry_le {e : ℝ}
     (M : Bool → Bool → ℝ) (hMnn : ∀ a b, 0 ≤ M a b)
     (hM : ∀ a b, M a b ≤ if a = true ∧ b = false then e else 1)
     {m : ℕ} (w : Fin m → Bool) :
@@ -337,7 +337,7 @@ theorem cyclicNormalizedEntry_nonneg {e v : ℝ} (he : 0 ≤ e) (hve : e ≤ v) 
 
 /-- Per-word bound for the normalized entries, with the entry bounds needed
 for `cyclicWordWeight_le_pow_of_entry_le`. -/
-theorem cyclicNormalizedEntry_le {e v : ℝ} (he : 0 ≤ e) (hve : e ≤ v) :
+theorem cyclicNormalizedEntry_le {e v : ℝ} (he : 0 ≤ e) :
     ∀ a b, cyclicNormalizedEntry e v a b ≤
       if a = true ∧ b = false then e else 1 := by
   have hKpos : (0 : ℝ) < max 1 v := lt_of_lt_of_le zero_lt_one (le_max_left 1 v)
@@ -366,8 +366,8 @@ theorem cyclicNormalizedEntry_le {e v : ℝ} (he : 0 ≤ e) (hve : e ≤ v) :
 theorem cyclicWordWeight_normalized_le {e v : ℝ} (he : 0 ≤ e) (hve : e ≤ v)
     {m : ℕ} (w : Fin m → Bool) :
     cyclicWordWeight (cyclicNormalizedEntry e v) w ≤ e ^ (cyclicDown w) :=
-  cyclicWordWeight_le_pow_of_entry_le he _ (cyclicNormalizedEntry_nonneg he hve)
-    (cyclicNormalizedEntry_le he hve) w
+  cyclicWordWeight_le_pow_of_entry_le _ (cyclicNormalizedEntry_nonneg he hve)
+    (cyclicNormalizedEntry_le he) w
 
 /-- The normalized bound at the concrete parameters of `verify_windows`:
 `e = (1 - 2 ^ -b) ^ q` and `v = 2 ^ p * e`. -/
@@ -430,7 +430,7 @@ theorem sum_cyclicWordWeight_mixed_le {m : ℕ} {e : ℝ} (he : 0 ≤ e)
             refine Finset.sum_le_card_nsmul _ _ _ fun w hw => ?_
             simp only [mem_filter, mem_univ, true_and] at hw
             rw [← hw.2]
-            exact cyclicWordWeight_le_pow_of_entry_le he M hMnn hM w
+            exact cyclicWordWeight_le_pow_of_entry_le M hMnn hM w
       _ = (((univ.filter (fun w : Fin m → Bool => cyclicMixed w)).filter
             (fun w => cyclicDown w = j)).card : ℝ) * e ^ j := by
             rw [nsmul_eq_mul]
@@ -477,6 +477,6 @@ theorem sum_cyclicWordWeight_normalized_pow_mixed_le {p q b m : ℕ}
     calc (1 - 1 / 2 ^ b) ^ q = 1 * (1 - 1 / 2 ^ b) ^ q := (one_mul _).symm
     _ ≤ 2 ^ p * (1 - 1 / 2 ^ b) ^ q := mul_le_mul_of_nonneg_right h2p he
   exact sum_cyclicWordWeight_mixed_le he hmixed _
-    (cyclicNormalizedEntry_nonneg he hve) (cyclicNormalizedEntry_le he hve)
+    (cyclicNormalizedEntry_nonneg he hve) (cyclicNormalizedEntry_le he)
 
 end DominationUnimodality

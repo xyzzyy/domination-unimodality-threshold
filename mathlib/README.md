@@ -43,7 +43,7 @@ The [transfer proof](DominationUnimodality/OrdinaryTransfer.lean) converts these
 
 ## Verification scope
 
-[Audit.lean](Audit.lean) checks that the entry point imports all 132 proof files, directly or indirectly. It checks the axiom dependencies of 2,876 theorem declarations across 133 modules, including the entry point. Of these, 2,825 use only the standard axioms `propext`, `Classical.choice` and `Quot.sound` or a subset of them. The other 51 depend on 30 distinct `native_decide` comparisons. This includes the tenfold example, which reuses the original degree-three split result. The threshold theorems, the growing blow-up theorem and the prism theorem have no native dependencies.
+[Audit.lean](Audit.lean) checks that the entry point imports all 132 proof files, directly or indirectly. It checks the axiom dependencies of 2,871 theorem declarations across 133 modules, including the entry point. Of these, 2,820 use only the standard axioms `propext`, `Classical.choice` and `Quot.sound` or a subset of them. The other 51 depend on 30 distinct `native_decide` comparisons. This includes the tenfold example, which reuses the original degree-three split result. The threshold theorems, the growing blow-up theorem and the prism theorem have no native dependencies.
 
 The finite comparisons require trust in Lean’s compiler and runtime. The arithmetic, error estimates and implications from the comparisons to the graph results have proofs in Lean. The [Python grid check](../verification/grid-certificates.txt) uses Arb and Acb with different grid parameters. Neither Python nor its saved output is an input to the Lean proofs.
 

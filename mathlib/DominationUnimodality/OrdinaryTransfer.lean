@@ -43,16 +43,19 @@ theorem card_expanderBundleChoices_symm
   rw [Equiv.apply_symm_apply] at h
   exact_mod_cast ((softVarSizeℕ_cast ch).trans h).symm
 
+omit [Fintype P] [DecidableEq P] in
 theorem card_splitPointMap (x : SoftCoupled m a b q r E P) :
     (splitPointMap x).card = softSizeℕ x := by
   unfold splitPointMap softSizeℕ
   rw [Finset.card_disjSum, Finset.card_disjSum, card_expanderBundleChoices_symm]
   ring
 
+omit [Fintype P] [DecidableEq P] in
 theorem splitStatusOf_splitPointMap (x : SoftCoupled m a b q r E P) :
     splitStatusOf (splitPointMap x) = softStatusOf x.1 := by
   simp [splitStatusOf, splitPointMap]
 
+omit [Fintype P] [DecidableEq P] in
 theorem ordinarySplitReference_splitPointMap (x : SoftCoupled m a b q r E P) :
     ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) (splitPointMap x) := by
   unfold ordinarySplitReference splitPointMap softForcedSet
@@ -274,6 +277,7 @@ theorem card_e_toLeft_add_toRight {α β : Type*} [DecidableEq α] [DecidableEq 
   congr 1
   exact Finset.toLeft_disjSum_toRight
 
+omit [Fintype P] [Fintype A] in
 theorem card_anchorPointMap (x : SoftCoupled m a b q r E (P ⊕ A)) :
     (anchorPointMap x).card = softSizeℕ x := by
   unfold anchorPointMap softSizeℕ
@@ -282,14 +286,17 @@ theorem card_anchorPointMap (x : SoftCoupled m a b q r E (P ⊕ A)) :
   have h2 := card_e_toLeft_add_toRight x.2.2.2
   omega
 
+omit [Fintype P] [DecidableEq P] [Fintype A] [DecidableEq A] in
 theorem anchorStatusOf_anchorPointMap (x : SoftCoupled m a b q r E (P ⊕ A)) :
     anchorStatusOf (anchorPointMap x) = softStatusOf x.1 := by
   simp [anchorStatusOf, anchorPointMap]
 
+omit [Fintype P] [DecidableEq P] in
 theorem softSSize_eq_card_splitPointMap (x : SoftCoupled m a b q r E P) :
     softSSize x = ((splitPointMap x).card : ℝ) := by
   rw [softSSize, card_splitPointMap]
 
+omit [Fintype P] [Fintype A] in
 theorem softSSize_eq_card_anchorPointMap (x : SoftCoupled m a b q r E (P ⊕ A)) :
     softSSize x = ((anchorPointMap x).card : ℝ) := by
   rw [softSSize, card_anchorPointMap]
@@ -299,6 +306,7 @@ theorem card_softFill_pos (hw : ∀ v, 0 < expanderWidths m a b v) :
   Fintype.card_pos_iff.mpr ⟨fun v _ =>
     ⟨Finset.univ, ⟨⟨0, hw v⟩, Finset.mem_univ _⟩⟩⟩
 
+omit [DecidableEq P] in
 theorem splitRefFinset_univ :
     splitRefFinset (Finset.univ : Finset (Finset (Fin m ⊕ Fin m))) =
       Finset.univ.filter (fun s : Finset ((ExpanderVariables m a b q r ⊕ P) ⊕
@@ -306,6 +314,7 @@ theorem splitRefFinset_univ :
         ordinarySplitReference (expanderNeighborhood (E:=E) (t:=48)) s) := by
   simp [splitRefFinset]
 
+omit [DecidableEq P] [DecidableEq A] in
 theorem anchorRefFinset_univ :
     anchorRefFinset (Finset.univ : Finset (Finset (Fin m ⊕ Fin m))) =
       Finset.univ.filter (fun s : Finset ((ExpanderVariables m a b q r ⊕ P) ⊕
@@ -313,6 +322,7 @@ theorem anchorRefFinset_univ :
         ordinaryAnchorReference (expanderNeighborhood (E:=E) (t:=48)) s) := by
   simp [anchorRefFinset]
 
+omit [DecidableEq P] in
 theorem toLeft_nonempty_of_mem_splitRefFinset {ℱ : Finset (Finset (Fin m ⊕ Fin m))}
     (hq : 0 < q) (hr : ∀ j, 0 < r j)
     (huniv : (Finset.univ : Finset (Fin m ⊕ Fin m)) ∉ ℱ)
@@ -332,6 +342,7 @@ theorem toLeft_nonempty_of_mem_splitRefFinset {ℱ : Finset (Finset (Fin m ⊕ F
   rw [hstat] at hs
   exact hs.2.2
 
+omit [DecidableEq P] [DecidableEq A] in
 theorem toLeft_nonempty_of_mem_anchorRefFinset {ℱ : Finset (Finset (Fin m ⊕ Fin m))}
     (hq : 0 < q) (hr : ∀ j, 0 < r j)
     (huniv : (Finset.univ : Finset (Fin m ⊕ Fin m)) ∉ ℱ)
@@ -1073,6 +1084,7 @@ theorem splitRefFinset_window_le {D M : ℕ} {center gap Δ : ℝ}
     linarith only [h8]
   exact_mod_cast h9
 
+omit [DecidableEq P] [DecidableEq A] in
 theorem anchorGoodExtra_nonempty (hA : 0 < Fintype.card A) :
     (anchorGoodExtra (P:=P) (A:=A)).Nonempty := by
   obtain ⟨a0⟩ := Fintype.card_pos_iff.mp hA
