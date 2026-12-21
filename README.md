@@ -8,7 +8,7 @@ For both polynomials, the least minimum degree that forces unimodality on all gr
 
 $$\tfrac{1}{2}\log_2 n + \log_2 \log_2 n + O(1).$$
 
-The upper bound applies to every hitting-set polynomial. Connected split and bipartite graphs give matching lower bounds at every sufficiently large order. At every sufficiently large even order, a connected bipartite prism at this degree scale has two strict valleys in its total domination polynomial. The paper also gives finite counterexamples at minimum degrees 3, 5, 10, and 12. It follows [*Counterexamples to the Unimodality of Total Domination Polynomials*](https://doi.org/10.5281/zenodo.24519567).
+The upper bound applies to hitting-set polynomials with at most $n$ tests on an $n$-element ground set. Connected split and bipartite graphs give matching lower bounds at every sufficiently large order. At every sufficiently large even order, a connected bipartite prism at this degree scale has two separated strict valleys in its total domination polynomial. The paper also gives finite counterexamples at minimum degrees 3, 5, 10, and 12. It follows [*Counterexamples to the Unimodality of Total Domination Polynomials*](https://doi.org/10.5281/zenodo.24519567).
 
 These results are checked in Lean 4. The general theorems use only the standard axioms `propext`, `Classical.choice`, and `Quot.sound`. The 30 finite comparisons also use `native_decide`, so they rely on Lean's compiler and runtime.
 
