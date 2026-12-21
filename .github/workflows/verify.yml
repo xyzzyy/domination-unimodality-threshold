@@ -1,0 +1,80 @@
+name: Verify
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  python:
+    name: Python certificates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        shell: bash
+        working-directory: verification
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10
+      - name: Replay saved and certified checks
+        run: |
+          set -euo pipefail
+          uv run --with python-flint==0.9.0 python -B verify.py --integer-check | diff - certificates.txt
+          uv run --with python-flint==0.9.0 --with numpy python -B ordinary.py --check --certify --smaller
+          uv run --with python-flint==0.9.0 --with numpy python -B ordinary.py --check --grid-check | diff - grid-certificates.txt
+
+  paper:
+    name: Paper and supplement
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: bash
+        working-directory: paper
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - uses: typst-community/setup-typst@v5
+        with:
+          typst-version: "0.15.1"
+      - name: Install poppler-utils
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Build supplement and compile PDF
+        run: |
+          set -euo pipefail
+          python3 make_supplement.py
+          typst compile main.typ /tmp/main.pdf
+          tmpdir="$(mktemp -d)"
+          trap 'rm -rf "$tmpdir"' EXIT
+          pdfdetach -saveall -o "$tmpdir" /tmp/main.pdf
+          cmp -s supplement.zip "$tmpdir/supplement.zip"
+          pdfinfo /tmp/main.pdf | grep -E '^(Pages|Title|Author):'
+
+  lean:
+    name: Lean 4 formalization
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+        working-directory: mathlib
+    steps:
+      - uses: actions/checkout@v7
+      - name: Install elan
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache, build, and audit
+        run: |
+          set -euo pipefail
+          lake exe cache get
+          lake build
+          lake env lean Audit.lean
