@@ -1,6 +1,7 @@
 # Minimum degree for unimodal domination and total domination polynomials
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25492318.svg)](https://doi.org/10.5281/zenodo.25492318)
+[![Verify](https://github.com/xyzzyy/domination-unimodality-threshold/actions/workflows/verify.yml/badge.svg)](https://github.com/xyzzyy/domination-unimodality-threshold/actions/workflows/verify.yml)
 
 Code and data for the paper
 
