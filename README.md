@@ -1,8 +1,10 @@
 # Minimum degree for unimodal domination and total domination polynomials
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25492318.svg)](https://doi.org/10.5281/zenodo.25492318)
+
 Code and data for the paper
 
-> Andrew MacKenzie, *Minimum degree for unimodal domination and total domination polynomials* (2026).
+> Andrew MacKenzie, *Minimum degree for unimodal domination and total domination polynomials* (2026), [doi:10.5281/zenodo.25492318](https://doi.org/10.5281/zenodo.25492318).
 
 For both polynomials, the least minimum degree that forces unimodality on all graphs of order $n$ is
 
